@@ -1,0 +1,377 @@
+@use './buttons' as *;
+@use '../base/mixins' as *;
+@use '../base/variables' as *;
+
+.Hero_section {
+  @include flex($align: center, $direction: column, $gap: 60px);
+  max-width: 965px;
+  margin: 100px auto;
+  .Container {
+    @include flex($justify: center, $direction: column, $gap: 20px);
+    .Abstract_line {
+      width: 39px;
+      height: 43px;
+      position: absolute;
+      left: -24px;
+      top: -30px;
+    }
+    .Sub_container {
+      @include flex($justify: center, $align: center, $gap: 10px, $align-self: center);
+      @include border($radius: 11px, $b_color: $white-95, $bg_color: $white-99);
+      position: relative;
+      padding: 14px 30px 14px 20px;
+      .Heading {
+        @include button_header($grey-10, 48px, 600, 150%);
+        text-align: center;
+      }
+      .First_word {
+        @include button_header($orange-50, 48px, 600, 150%);
+        text-align: center;
+      }
+    }
+    .Icon_container {
+      @include flex($justify: center, $align: center, $gap: 10px);
+      @include border($radius: 6px, $bg_color: $orange-95);
+      padding: 14px;
+      .Icon {
+        width: 34px;
+        height: 34px;
+      }
+    }
+  }
+  .Text_container {
+    @include flex($align: center, $direction: column, $gap: 10px);
+    h1 {
+      @include button_header($grey-15, 38px, 500, 150%);
+      align-self: stretch;
+      text-align: center;
+    }
+    p {
+      @include button_header($grey-15, 18px, 400, 150%);
+      align-self: stretch;
+      text-align: center;
+    }
+  }
+  .Hero_section_buttons_container {
+    @include flex($justify: center, $align: flex-start, $align-self: center, $gap: 12px);
+    .Hero_section_buttons {
+      @include flex($justify: center, $align: center, $gap: 8px);
+      padding: 18px 24px;
+      border-radius: 8px;
+      @include btn_hover;
+    }
+    .Hero_section_buttons_2 {
+      @include flex($justify: center, $align: center, $gap: 8px);
+      padding: 18px 24px;
+      border-radius: 8px;
+      @include btn_hover;
+    }
+  }
+}
+.Container_card {
+  @include container;
+  @include flex($align: flex-start);
+  @include border($radius: 12px, $b_color: $white-95, $bg_color: $white-99);
+  padding: 30px;
+   a img {
+    transform-origin: right center;
+    transition: transform 0.8s ease-out;
+  }
+  a:hover img {
+    transform: perspective(400px) rotateY(50deg) scale(1.15);
+  }
+  .Card_zapier {
+    @include flex($justify: center, $align: center, $gap: 30px);
+    @include pu-flex(30px 0);
+    .Card_zapier_icon {
+      max-width: 67.433px;
+      height: 30.856px;
+      fill: $orange-30;
+    }
+  }
+  .Card_spotify {
+    @include flex($justify: center, $align: center, $gap: 30px);
+    @include pu-flex(30px 0);
+    .Card_spotify_icon {
+      max-width: 99.167px;
+      height: 34px;
+    }
+  }
+  .Card_zoom {
+    @include flex($justify: center, $align: center, $gap: 30px);
+    @include pu-flex(30px 0);
+
+    .Card_zoom_icon {
+      max-width: 69.417px;
+      height: 34px;
+    }
+  }
+  .Card_amazon {
+    @include flex($justify: center, $align: center, $gap: 30px);
+    @include pu-flex(30px 0);
+    .Card_amazon_icon {
+      max-width: 77.917px;
+      height: 34px;
+    }
+  }
+  .Card_adobe {
+    @include flex($justify: center, $align: center, $gap: 30px);
+    @include pu-flex(30px 0);
+    .Card_adobe_icon {
+      max-width: 94.208px;
+      height: 34px;
+    }
+  }
+  .Card_notion {
+    @include flex($justify: center, $align: center, $gap: 30px);
+    @include pu-flex(30px 0);
+    .Card_notion_icon {
+      max-width: 91.375px;
+      height: 34px;
+    }
+  }
+  .Card_netflix {
+    @include flex($justify: center, $align: center, $gap: 30px);
+    @include pu-flex(30px 0);
+    .Card_netflix_icon {
+      max-width: 78.625px;
+      height: 34px;
+    }
+  }
+}
+
+video {
+  @include container;
+  display: block;
+  margin-block: 100px;
+}
+
+.Testimonials {
+  @include container;
+  @include flex($align: flex-end, $direction: column, $gap: 80px);
+  .Testimonials_container {
+    @include flex($align: flex-end, $gap: 30px);
+    .Testimonials_text_container {
+      @include flex($align: flex-start, $direction: column, $gap: 6px);
+      flex: 1 0 0;
+      .Our_Testimonials {
+        @include button_header($grey-15, 48px, 600, 150%);
+        align-self: stretch;
+      }
+      .Testimonials_paragraph {
+        @include button_header($grey-35, 18px, 400, 150%);
+        align-self: stretch;
+      }
+    }
+  }
+  .Testimonials_item {
+    @include flex($align: flex-start, $direction: column, $gap: 30px);
+
+    .Item_card {
+      @include flex($align: center, $direction: column);
+      @include border($radius: 12px, $b_color: $white-95, $bg_color: $absolute-white);
+      flex: 1 0 0;
+      .Item_card_container {
+        @include flex($align: flex-start, $gap: 10px);
+        padding: 50px;
+        .Item_paragraph {
+          @include button_header($grey-30, 18px, 400, 150%);
+          flex: 1 0 0;
+        }
+      }
+      .Line {
+        align-self: stretch;
+        height: 1px;
+        background: #f1f1f3;
+      }
+      .Item_card_container_2 {
+        @include flex($align: center);
+        padding: 30px 50px;
+        background: $white-99;
+        .Iten_sub_container {
+          @include flex($align: center, $gap: 15px);
+          flex: 1 0 0;
+          .Item_image img {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+          }
+          .Item_name {
+            @include button_header($grey-20, 18px, 600, 150%);
+            flex: 1 0 0;
+          }
+        }
+      }
+    }
+  }
+}
+
+.Price {
+  @include container;
+  @include flex($align: flex-end, $direction: column, $gap: 80px);
+  .Price_container_1 {
+    @include flex($align: flex-end, $gap: 30px);
+    .Price_text_container {
+      @include flex($align: flex-start, $direction: column, $gap: 6px);
+      flex: 1 0 0;
+      .Price_text_heading {
+        @include button_header($grey-15, 48px, 600, 150%);
+        align-self: stretch;
+      }
+      .Price_paragraph {
+        @include button_header($grey-35, 18px, 400, 150%);
+        align-self: stretch;
+      }
+    }
+  }
+  .Price_container_2 {
+    @include flex($align: stretch, $gap: 30px);
+    padding: 80px;
+    @include border($radius: 12px, $bg_color: $absolute-white);
+    .Price_card_1 {
+      @include flex($align: stretch, $direction: column, $gap: 50px);
+      @include pu-flex(50px 30px 30px 30px);
+      @include border($radius: 12px, $b_color: $white-95, $bg_color: $white-99);
+      .Price_card_1_cont {
+        @include flex($justify: center, $align-self: center, $gap: 10px);
+        @include border($radius: 6px, $b_color: $orange-90, $bg_color: $orange-97);
+        padding: 12px 22px;
+        .Price_card_1_heading {
+          @include button_header($grey-15, 22px, 500, 169%);
+        }
+      }
+      .Price_card_text_cont {
+        @include flex($justify: center, $align: flex-end);
+        .Price_number {
+          @include button_header($grey-15, 80px, 600, 73%);
+        }
+        .Price_text {
+          @include button_header($grey-30, 20px, 500, 73%);
+        }
+      }
+    }
+    .Price_card_2_cont {
+      @include flex($align: stretch, $direction: column);
+      flex: 1;
+      .Price_card_sub {
+        @include flex($align: center, $direction: column, $gap: 30px);
+        @include border($radius: 14px 14px 0 0, $b_color: $white-95, $bg_color: $absolute-white);
+        padding: 40px;
+        flex: 1;
+        .Price_card_sub_text {
+          @include button_header($grey-15, 20px, 500, 150%);
+          align-self: stretch;
+          text-align: center;
+        }
+        .Price_item {
+          @include flex($align: flex-start, $direction: column, $gap: 20px);
+          padding: 0 30px;
+          .Price_future {
+            @include flex($align: center, $gap: 12px);
+            @include border($b_color: $white-95);
+            padding: 14px;
+            cursor: pointer;
+            .Price_icon_check {
+              @include flex($justify: center, $align: center);
+              @include border($radius: 6px, $b_color: $white-95, $bg_color: $white-99);
+              appearance: none;
+              flex-shrink: 0;
+              width: 36px;
+              height: 36px;
+              margin: 0;
+              cursor: pointer;
+
+              &::before {
+                content: '✕';
+                font-size: 16px;
+                color: $grey-15;
+              }
+
+              &:checked {
+                border-color: $orange-95;
+                background: $orange-95;
+                &::before {
+                  content: '✓';
+                  font-size: 20px;
+                }
+              }
+            }
+            .Check {
+              @include button_header($grey-30, 18px, 400, 150%);
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.FAQ {
+  @include container;
+  @include flex($align: flex-start, $gap: 120px);
+  @include border($radius: 12px, $bg_color: $absolute-white);
+  padding: 100px;
+  margin-bottom: 142px;
+  .FAQ_container {
+    @include flex($direction: column, $align: flex-start, $gap: 50px);
+    max-width: 408px;
+    width: 100%;
+    .FAQ_text_container {
+      @include flex($direction: column, $align: flex-start, $gap: 10px);
+      .FAQ_text_heading {
+        @include button_header($grey-15, 48px, 600, 120%);
+        align-self: stretch;
+      }
+      .FAQ_text_text {
+        @include button_header($grey-20, 18px, 400, 150%);
+        align-self: stretch;
+      }
+    }
+  }
+  .FAQ_item_container {
+    @include flex($direction: column, $align: flex-start, $gap: 30px);
+    flex: 1 0 0;
+    .FAQ_item_card_1 {
+      @include flex($direction: column, $align: flex-start, $gap: 50px);
+      @include border($radius: 12px, $b_color: $white-95, $bg_color: $absolute-white);
+      padding: 50px;
+      .FAQ_item_card_cont {
+        @include flex($align: center, $gap: 30px);
+        padding-bottom: 24px;
+        border-bottom: 1px solid var(--White-95, #f1f1f3);
+        .FAQ_item_card_cont_head {
+          @include button_header(
+            $color: $grey-15,
+            $font-size: 20px,
+            $font-weight: 500,
+            $line: 150%
+          );
+          flex: 1 0 0;
+        }
+      }
+    }
+    .FAQ_item_card_cont_paragraph {
+      @include button_header($color: $grey-30, $font-size: 18px, $font-weight: 400, $line: 150%);
+      letter-spacing: -0.108px;
+      align-self: stretch;
+    }
+    .FAQ_item_card_sub {
+      @include flex($align: center);
+      @include border($radius: 8px, $b_color: $white-95, $bg_color: $white-97);
+      padding: 20px 30px;
+      .FAQ_item_card_sub_head {
+        @include button_header($color: $grey-20, $font-size: 18px, $font-weight: 500, $line: 150%);
+        flex: 1 0 0;
+      }
+    }
+    .FAQ_item_card_2 {
+      @include flex($align: center, $gap: 50px);
+      @include border($radius: 12px, $b_color: $white-95, $bg_color: $absolute-white);
+      padding: 30px 50px;
+      .FAQ_card_head {
+        @include button_header($color: $grey-15, $font-size: 20px, $font-weight: 500, $line: 150%);
+        flex: 1 0 0;
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+@use "../base/variables" as *;
+@use "../base/mixins" as *;
+
+.Course_page_container {
+  @include container;
+  display: flex;
+  flex-direction: row;
+  padding: 100px 0 50px;
+  align-items: center;
+  gap: 100px;
+  border-bottom: 1px solid var(--White-90, #e4e4e7);
+  .Left {
+    flex: 1 0 0;
+    color: var(--Grey-15, #262626);
+    font-family: 'Be Vietnam Pro';
+    font-size: 48px;
+    font-style: normal;
+    font-weight: 600;
+    line-height: 150%; /* 72px */
+  }
+  .Right {
+    flex: 1 0 0;
+    color: var(--Grey-35, #59595a);
+    font-family: 'Be Vietnam Pro';
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 150%; /* 27px */
+  }
+}

@@ -1,0 +1,339 @@
+@use '../base/mixins' as *;
+@use '../base/variables' as *;
+
+// ===== KEYFRAMES =====
+
+// поява знизу: блок піднімається на 30px і з'являється
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+// виїзд справа: меню з-за правого краю екрана
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+// ===== БУРГЕР І МОБІЛЬНЕ МЕНЮ =====
+
+.Burger {
+  display: none; // на комп'ютері бургер прихований
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: $grey-15;
+  cursor: pointer;
+}
+
+.Mobile_menu {
+  margin: 0;
+  inset: 0 0 0 auto; // притискаємо до правого краю
+  max-width: 300px;
+  width: 80%;
+  height: 100vh;
+  padding: 80px 30px 30px;
+  border: none;
+  background: $absolute-white;
+  box-shadow: -10px 0 40px rgba(0, 0, 0, 0.15);
+  &:popover-open {
+    display: flex; // flex лише у відкритому стані, інакше меню було б видно завжди
+    flex-direction: column;
+    gap: 24px;
+    animation: slideIn 0.4s ease-out; // кейфрейм виїзду
+  }
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.3);
+  }
+  .Mobile_menu_close {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: $grey-30;
+    cursor: pointer;
+  }
+  .Mobile_menu_link {
+    @include button_header($grey-15, 20px, 500, 150%);
+  }
+  .Mobile_menu_signup {
+    @include button_header($grey-15, 18px, 600, 150%);
+    padding: 14px;
+    border-radius: 8px;
+    @include btn_hover;
+  }
+}
+
+// ===== ПЛАНШЕТ (≤ 1024px) =====
+
+@media (max-width: $desktop-m) {
+  // Hero: менші відступи і шрифти + кейфрейм появи
+
+    // хедер: меню ховаємо, показуємо бургер
+  .Header .Navbar {
+    grid-template-columns: auto 1fr auto;
+    gap: 16px;
+  }
+  .Buttons_conteiner {
+    display: none;
+  }
+  .Burger {
+    display: block;
+  }
+  .Hero_section {
+    margin: 60px auto;
+    padding-inline: 20px;
+  }
+  .Hero_section .Container .Sub_container .Heading,
+  .Hero_section .Container .Sub_container .First_word {
+    font-size: 36px;
+  }
+  .Hero_section .Text_container h1 {
+    font-size: 30px;
+  }
+  .Hero_section .Container .Sub_container,
+  .Hero_section .Text_container,
+  .Hero_section .Hero_section_buttons_container {
+    animation: fadeUp 0.8s ease-out both;
+  }
+  .Hero_section .Text_container {
+    animation-delay: 0.2s;
+  }
+  .Hero_section .Hero_section_buttons_container {
+    animation-delay: 0.4s;
+  }
+
+  // заголовки секцій 48px → 38px
+  .Benefits .Benefit_container .Benefit_container_heading,
+  .Courses .Courses_container .Courses_container_heading,
+  .Testimonials .Testimonials_container .Testimonials_text_container .Our_Testimonials,
+  .Price .Price_container_1 .Price_text_container .Price_text_heading,
+  .FAQ .FAQ_container .FAQ_text_container .FAQ_text_heading {
+    font-size: 38px;
+  }
+
+  // логотипи: сітка 4 колонки, роздільники ховаємо
+  .Container_card {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    row-gap: 10px;
+    .Line {
+      display: none;
+    }
+  }
+
+  video {
+    margin-block: 60px;
+  }
+
+  // Benefits: 2 колонки, менші відступи
+  .Benefits .Benefit_card {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .Benefits .Benefit_card .Benefit_card_container {
+    padding: 30px;
+    row-gap: 30px;
+  }
+  .Benefits .Benefit_card .Benefit_card_container .Card_number {
+    font-size: 56px;
+  }
+
+  // Courses
+  .Courses {
+    margin-block: 80px 60px;
+  }
+  .Courses .Courses_list .Course_card {
+    padding: 30px;
+  }
+
+  // Testimonials
+  .Testimonials .Testimonials_item .Item_card .Item_card_container {
+    padding: 30px;
+  }
+  .Testimonials .Testimonials_item .Item_card .Item_card_container_2 {
+    padding: 20px 30px;
+  }
+
+  // Pricing
+  .Price .Price_container_2 {
+    padding: 30px;
+    gap: 20px;
+  }
+  .Price .Price_container_2 .Price_card_1 .Price_card_text_cont .Price_number {
+    font-size: 60px;
+  }
+  .Price .Price_container_2 .Price_card_2_cont .Price_card_sub {
+    padding: 24px;
+  }
+  .Price .Price_container_2 .Price_card_2_cont .Price_card_sub .Price_item {
+    padding: 0;
+  }
+
+  // FAQ: колонки одна під одною
+  .FAQ {
+    flex-direction: column;
+    padding: 40px;
+    gap: 40px;
+    margin-bottom: 80px;
+  }
+  .FAQ .FAQ_container {
+    max-width: none;
+  }
+  .FAQ .FAQ_item_container .FAQ_item_card_1 {
+    padding: 30px;
+  }
+  .FAQ .FAQ_item_container .FAQ_item_card_2 {
+    padding: 20px 30px;
+    gap: 20px;
+  }
+
+  // Footer: карта переїжджає в окремий рядок знизу
+  .Footer .Footer_container {
+    flex-wrap: wrap;
+  }
+  .Footer .Footer_container .Footer_map {
+    flex: 1 1 100%;
+    max-width: none;
+    min-height: 260px;
+    order: 3;
+  }
+  .Footer .Footer_container .Footer_sub_container_info {
+    flex: 1;
+  }
+  .Footer .Footer_container .Footer_sub_container_info .Footer_container_home .Footer_container_home_btn {
+    gap: 16px;
+  }
+}
+
+// ===== ТЕЛЕФОН (≤ 768px) =====
+
+@media (max-width: $laptop) {
+  // хедер: ховаємо меню і Sign Up, показуємо бургер
+   .Buttons_conteiner_2 .Buttons_conteiner_text {
+    display: none;
+  }
+  .Buttons_conteiner_2 .Buttons_conteiner_login {
+    padding: 8px 18px;
+  }
+
+  // Hero
+  .Hero_section .Container .Abstract_line {
+    display: none;
+  }
+  .Hero_section .Container .Sub_container {
+    padding: 10px 16px;
+  }
+  .Hero_section .Container .Sub_container .Heading,
+  .Hero_section .Container .Sub_container .First_word {
+    font-size: 26px;
+  }
+  .Hero_section .Container .Icon_container {
+    padding: 10px;
+  }
+  .Hero_section .Container .Icon_container .Icon {
+    width: 24px;
+    height: 24px;
+  }
+  .Hero_section .Text_container h1 {
+    font-size: 22px;
+  }
+  .Hero_section .Hero_section_buttons_container {
+    flex-direction: column;
+    align-self: stretch;
+  }
+
+  // заголовки секцій 38px → 30px
+  .Benefits .Benefit_container .Benefit_container_heading,
+  .Courses .Courses_container .Courses_container_heading,
+  .Testimonials .Testimonials_container .Testimonials_text_container .Our_Testimonials,
+  .Price .Price_container_1 .Price_text_container .Price_text_heading,
+  .FAQ .FAQ_container .FAQ_text_container .FAQ_text_heading {
+    font-size: 30px;
+  }
+
+  // логотипи: 2 колонки
+  .Container_card {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 16px;
+  }
+
+  // усі сітки карточок в 1 колонку, кнопка View All під текстом
+  .Benefits .Benefit_card,
+  .Courses .Courses_list,
+  .Testimonials_item_1,
+  .Benefits .Benefit_container,
+  .Courses .Courses_container {
+    grid-template-columns: 1fr;
+  }
+
+  // теги курсу: автор переходить на новий рядок
+  .Courses .Courses_list .Course_card .Course_container {
+    grid-template-columns: auto auto;
+    justify-content: start;
+    row-gap: 10px;
+  }
+  .Courses .Courses_list .Course_card .Course_container .Course_author {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  // заголовок + кнопка одне під одним
+  .Testimonials .Testimonials_container,
+  .Price .Price_container_1 {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .Testimonials_btn {
+    align-self: flex-start;
+  }
+
+  // Pricing: карточки одна під одною
+  .Price .Price_container_2 {
+    flex-direction: column;
+    padding: 16px;
+  }
+
+  // FAQ
+  .FAQ {
+    padding: 20px;
+  }
+  .FAQ .FAQ_item_container .FAQ_item_card_1 {
+    padding: 20px;
+    gap: 24px;
+  }
+  .FAQ .FAQ_item_container .FAQ_item_card_2 {
+    padding: 16px 20px;
+  }
+
+  // Footer: усе в колонку, посилання переносяться
+  .Footer .Footer_container {
+    flex-direction: column;
+  }
+  .Footer .Footer_container .Footer_sub_container_info {
+    flex-wrap: wrap;
+    row-gap: 30px;
+  }
+  .Footer .Footer_container .Footer_sub_container_info .Footer_container_home {
+    flex: 1 1 140px;
+  }
+  .Footer .Footer_container .Footer_sub_container_info .Footer_container_home .Footer_container_home_btn {
+    gap: 12px;
+  }
+
+  // форми Sign Up / Login
+  .Popover {
+    padding: 24px;
+  }
+}

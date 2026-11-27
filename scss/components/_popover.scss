@@ -1,0 +1,68 @@
+@use '../base/mixins' as *;
+@use '../base/variables' as *;
+
+.Popover {
+  @include border($radius: 12px);
+  width: min(440px, 90%);
+  margin: auto;
+  padding: 40px;
+  // border: none;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+  }
+  .Popover_form {
+    @include flex($direction: column, $align: stretch, $gap: 20px);
+    position: relative;
+  }
+  .Popover_close {
+    position: absolute;
+    top: -20px;
+    right: -20px;
+    background: none;
+    // border: none;
+    font-size: 20px;
+    color: $grey-30;
+    cursor: pointer;
+  }
+  .Popover_title {
+    @include button_header($grey-15, 28px, 600, 150%);
+    text-align: center;
+  }
+  .Popover_label {
+    @include flex($direction: column, $align: stretch, $gap: 8px);
+    @include button_header($grey-30, 16px, 500, 150%);
+  }
+  .Popover_input {
+    padding: 14px 16px;
+    @include border($b_color: $white-95, $bg_color: $white-97);
+    font: inherit;
+    color: $grey-15;
+    &:focus {
+      outline: none;
+      border-color: $orange-50;
+    }
+  }
+  .Popover_submit {
+    @include button_header($absolute-white, 18px, 600, 150%);
+    padding: 14px;
+    border-radius: 8px;
+    @include btn_hover;
+    background: $orange-50;
+    color: $absolute-white;
+  }
+  .Popover_text {
+    @include button_header($grey-30, 16px, 400, 150%);
+    text-align: center;
+  }
+  .Popover_link {
+    background: none;
+    border: none;
+    font: inherit;
+    font-weight: 600;
+    color: $orange-50;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+}

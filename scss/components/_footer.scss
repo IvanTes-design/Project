@@ -1,0 +1,105 @@
+@use './buttons' as *;
+@use '../base/mixins' as *;
+@use '../base/variables' as *;
+
+.Footer {
+  @include flex($align: flex-start, $direction: column, $gap: 50px);
+  background: $absolute-white;
+  padding: 100px 0 30px;
+  .Footer_container {
+    @include container;
+    @include flex($justify: space-between, $align: flex-start, $gap: 50px);
+    .Footer_sub_container {
+      @include flex($align: flex-start, $direction: column, $gap: 40px);
+      .Footer_sub_container_logo {
+        @include flex($justify: center, $align: center);
+        width: 54px;
+        height: 54px;
+        padding: 7px;
+        border-radius: 8px;
+        background: $orange-50;
+        .Footer_logo1 img {
+          width: 40px;
+          height: 40px;
+          flex-shrink: 0;
+        }
+      }
+      .Footer_sub_container_btn {
+        @include flex($direction: column, $gap: 20px);
+        .Footer_contact {
+          @include flex($align: center, $gap: 6px);
+          .Footer_contact_icon {
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+          }
+          .Footer_contact_text {
+            @include button_header($grey-15, 18px, 400, 150%);
+          }
+        }
+      }
+    }
+    .Footer_map {
+      flex: 1 1 300px;
+      min-width: 200px;
+      max-width: 450px;
+      align-self: stretch;
+      min-height: 220px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid $white-95;
+      .Footer_map_frame {
+        display: block;
+        width: 100%;
+        height: 100%;
+        border: 0;
+      }
+    }
+    .Footer_sub_container_info {
+      @include flex($align: flex-start, $gap: 30px);
+      max-width: 550px;
+      flex: 1 1 450px;
+      .Footer_container_home {
+        @include flex($direction: column, $align: flex-start, $gap: 14px);
+        flex: 1 0 0;
+        .Footer_container_home1 {
+          @include button_header($font-size: 20px, $font-weight: 600, $line: 150%);
+          align-self: stretch;
+        }
+        .Footer_container_home_btn {
+          @include flex($direction: column, $align: flex-start, $gap: 20px);
+          .Footer_container_home_btn_text {
+            @include button_header(
+              $color: $grey-35,
+              $font-size: 18px,
+              $font-weight: 400,
+              $line: 150%
+            );
+          }
+        }
+        .Footer_container_home_btn_icon {
+          @include flex($align: flex-start, $gap: 14px);
+          .Footer_container_home_btn_image {
+            @include flex($align: flex-start, $gap: 14px);
+            img {
+              @include border($b_color: $white-95, $bg_color: $white-97);
+              border-radius: 8px;
+              border: 1px solid var(--White-95, #f1f1f3);
+              background: var(--White-97, #f7f7f8);
+              width: 24px;
+              height: 24px;
+              transition: transform 0.6s;
+            }
+            &:hover img { transform: rotate(360deg); }
+          }
+        }
+      }
+    }
+  }
+  h3 {
+    display: flex;
+    justify-content: center;
+    @include button_header($color: $grey-40, $font-size: 18px, $font-weight: 400, $line: 150%);
+    align-self: stretch;
+  }
+}

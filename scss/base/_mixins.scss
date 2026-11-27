@@ -1,0 +1,92 @@
+@use './variables' as *;
+
+@mixin flex($justify: start, $align: start, $direction: row, $align-self: stretch, $gap: 0) {
+  display: flex;
+  justify-content: $justify;
+  align-items: $align;
+  flex-direction: $direction;
+  align-self: $align-self;
+  gap: $gap;
+}
+
+@mixin border($radius: 8px, $b_color: none, $bg_color: $absolute-white, $align-self: null) {
+  border-radius: $radius;
+  @if $b_color == none {
+    border: none;
+  } @else {
+    border: 1px solid $b_color;
+  }
+  background: $bg_color;
+  align-self: $align-self;
+}
+
+@mixin pu-flex($padding: 0 0 0 0) {
+  padding: $padding;
+  flex: 1 0 0;
+}
+
+@mixin grid_container {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  column-gap: 40px;
+  row-gap: 24px;
+  align-items: center;
+}
+
+@mixin grid_container_btn {
+  display: grid;
+  grid-auto-flow: column;
+  place-items: center;
+  padding: 18px 24px;
+  border-radius: 8px;
+}
+
+@mixin grid_card($column: 0, $gap: 0) {
+  display: grid;
+  grid-template-columns: repeat($column, 1fr);
+  gap: $gap;
+}
+
+@mixin button_header($color: $grey-15, $font-size: 0, $font-weight: 0, $line: 0) {
+  color: $color;
+  font-family: $font-famyly;
+  font-size: $font-size;
+  font-style: normal;
+  font-weight: $font-weight;
+  line-height: $line;
+}
+
+@mixin container {
+  width: 90%;
+  max-width: $container;
+  margin-inline: auto;
+}
+
+
+@mixin btn_hover {
+  background: $absolute-white;
+  border: 1px solid $orange-50;
+  color: $grey-15;;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.6s,
+    border-color 0.6s,
+    background 0.6s,
+    color 0.6s;
+  a {
+    transition: color 0.6s;
+  }
+  &:hover {
+    transform: scale(1.05);
+    border-color: rgba(255, 149, 0, 0.8);
+    background: rgba(255, 149, 0, 0.8);
+    color: $absolute-white;
+    a {
+      color: $absolute-white;
+    }
+    img {
+      filter: brightness(0) invert(1);
+    }
+  }
+}

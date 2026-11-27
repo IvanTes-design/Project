@@ -1,0 +1,163 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.Buttons_conteiner {
+  @include flex($align: center, $align-self: center, $gap: 26px);
+
+  .Buttons_conteiner_button {
+    @include button_header($grey-15, 18px, 400, 150%);
+    display: inline-block;
+    white-space: nowrap;
+    padding: 6px 12px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    transition:
+      transform 0.6s,
+      border-color 0.6s,
+      background 0.6s,
+      color 0.6s;
+    &:hover {
+      transform: scale(1.1);
+      border-color: rgba(255, 149, 0, 0.8);
+      background: rgba(255, 149, 0, 0.8);
+      color: $absolute-white;
+    }
+  }
+}
+
+.Buttons_conteiner_2 {
+  @include flex($align: center, $align-self: center, $gap: 16px);
+  justify-self: end;
+  .Buttons_conteiner_text {
+    @include button_header($grey-15, 18px, 400, 150%);
+    display: inline-block;
+    padding: 10px 26px;
+    border-radius: 8px;
+    white-space: nowrap;
+    @include btn_hover;
+    background: $absolute-white;
+    border-color: $orange-50;
+    color: $orange-50;
+    font-weight: 600;
+  }
+  .Buttons_conteiner_login {
+    @include flex(null, center, null, null, 8px);
+    padding: 10px 26px;
+    border-radius: 8px;
+    white-space: nowrap;
+    @include btn_hover;
+    background: $orange-50;
+    border-color: $orange-50;
+    box-shadow: 0 4px 14px rgba(255, 149, 0, 0.35);
+    &:hover {
+      background: $orange-50;
+      box-shadow: 0 6px 20px rgba(255, 149, 0, 0.5);
+    }
+    .Button_login {
+      @include button_header($absolute-white, 18px, 600, 150%);
+    }
+  }
+}
+.Explore_Courses {
+  @include button_header($grey-15, 18px, 600, 150%);
+}
+.View_Pricing {
+  @include button_header($grey-15, 18px, 500, 150%);
+  text-align: center;
+}
+
+.Item_btn {
+  @include flex($justify: center, $align: center, $gap: 8px);
+  @include button_header($grey-15, 18px, 500, 150%);
+  padding: 18px 24px;
+  border-radius: 8px;
+  @include btn_hover;
+}
+
+.Benefit_container_btn {
+  @include grid_container_btn;
+  @include btn_hover;
+  .View_all {
+    @include button_header($grey-15, 18px, 500, 150%);
+  }
+}
+
+.Benefit_btn {
+  justify-self: end;
+  align-self: end;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  border-radius: 8px;
+  @include btn_hover;
+  img {
+    width: 34px;
+    height: 34px;
+  }
+}
+
+.Courses_container_btn {
+  @include grid_container_btn;
+  @include btn_hover;
+  .View_all {
+    @include button_header($grey-15, 18px, 500, 150%);
+  }
+}
+
+.Course_btn {
+  @include button_header($grey-15, 18px, 600, 150%);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  border-radius: 8px;
+  @include btn_hover;
+}
+
+.Testimonials_btn {
+  @include flex($justify: center, $align: center, $align-self: flex-end, $gap: 8px);
+  padding: 18px 24px;
+  border-radius: 8px;
+  @include btn_hover;
+  .View_All {
+    @include button_header(inherit, 18px, 600, 150%);
+  }
+}
+
+.Price_btn {
+  @include flex($justify: center, $align: center, $gap: 8px);
+  @include button_header($grey-15, 18px, 600, 150%);
+  padding: 20px 24px;
+  border-radius: 0 0 12px 12px;
+  @include btn_hover;
+}
+
+.FAQ_btn {
+  @include flex($justify: center, $align: center, $align-self: flex-start, $gap: 8px);
+  @include button_header($grey-15, 18px, 500, 150%);
+  padding: 18px 24px;
+  border-radius: 8px;
+  text-align: center;
+  @include btn_hover;
+}
+
+.FAQ_item_card_sub_btn {
+  @include flex($justify: center, $align: center, $align-self: center, $gap: 10px);
+  padding: 14px;
+  border-radius: 100px;
+  @include btn_hover;
+  img {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+.FAQ_card_btn {
+  @include flex($justify: center, $align: center, $align-self: center, $gap: 10px);
+  padding: 12px;
+  border-radius: 8px;
+  @include btn_hover;
+  img {
+    width: 28px;
+    height: 28px;
+  }
+}

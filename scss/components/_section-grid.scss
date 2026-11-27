@@ -1,0 +1,136 @@
+@use './buttons' as *;
+@use '../base/mixins' as *;
+@use '../base/variables' as *;
+
+.Benefits {
+  display: grid;
+  @include container;
+  gap: 80px;
+  .Benefit_container {
+    @include grid_container;
+    .Benefit_container_heading {
+      @include button_header($grey-15, 48px, 600, 150%);
+      grid-column: 1 / -1;
+    }
+    .Benefit_container_paragraph {
+      @include button_header($grey-35, 18px, 400, 150%);
+    }
+  }
+  .Benefit_card {
+    @include grid_card(3, 20px);
+    .Benefit_card_container {
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      row-gap: 50px;
+      padding: 50px;
+      background: $absolute-white;
+      border-radius: 12px;
+      .Card_number {
+        justify-self: end;
+        @include button_header($grey-15, 80px, 700, 150%);
+        line-height: 1;
+      }
+      .Benefit_text_container {
+        .Benefit_text_h1 {
+          @include button_header($grey-20, 24px, 600, 150%);
+          margin-bottom: 14px;
+          letter-spacing: -0.144px;
+        }
+        .Benefit_text_p1 {
+          align-self: stretch;
+          @include button_header($grey-30, 18px, 400, 150%);
+        }
+      }
+    }
+  }
+}
+
+.Courses {
+  @include container;
+  display: grid;
+  gap: 80px;
+  margin-block: 150px 100px;
+  .Courses_container {
+    @include grid_container;
+    .Courses_container_heading {
+      @include button_header($grey-15, 48px, 600, 150%);
+      grid-column: 1 / -1;
+    }
+    .Courses_container_paragraph {
+      @include button_header($grey-35, 18px, 400, 150%);
+    }
+  }
+  .Courses_list {
+    @include grid_card(2, 30px);
+    .Course_card {
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      row-gap: 30px;
+      padding: 50px;
+      background: $absolute-white;
+      border-radius: 12px;
+       .Card_image {
+        position: relative;
+        border-radius: 10px;
+        overflow: hidden;
+        img {
+          display: block;
+          width: 100%;
+          aspect-ratio: 16 / 9;
+          object-fit: cover;
+          transition:
+            transform 1.2s ease-out,
+            filter 1.2s ease-out;
+        }
+        &::after {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background: radial-gradient(circle, transparent 45%, rgba(0, 0, 0, 0.45) 100%);
+          opacity: 0;
+          transition: opacity 1.2s ease-out;
+          pointer-events: none;
+        }
+      }
+      &:hover .Card_image {
+        img {
+          transform: scale(1.12);
+          filter: saturate(1.2) brightness(1.05);
+        }
+        &::after {
+          opacity: 1;
+        }
+      }
+      .Course_container {
+        display: grid;
+        align-items: center;
+        grid-template-columns: auto auto 1fr;
+        column-gap: 10px;
+        .Course_tag {
+          padding: 8px 14px;
+          border: 1px solid $white-95;
+          border-radius: 6px;
+          @include button_header($grey-30, 18px, 400, 150%);
+        }
+        .Course_author {
+          justify-self: end;
+          @include button_header($grey-15, 15px, 500, 150%);
+        }
+      }
+      .Course_text {
+        @include button_header($grey-30, 18px, 400, 150%);
+        .Course_title {
+          margin-bottom: 14px;
+          @include button_header($grey-15, 24px, 600, 150%);
+        }
+        .Course_desc {
+          @include button_header($grey-30, 18px, 400, 150%);
+        }
+      }
+    }
+  }
+}
+.Testimonials_item_1 {
+  @include grid_card(2, 30px);
+  align-self: stretch;
+}
