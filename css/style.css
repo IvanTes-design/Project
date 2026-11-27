@@ -696,6 +696,38 @@ html {
   height: 28px;
 }
 
+.Courses_btn {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: center;
+      -ms-flex-pack: center;
+          justify-content: center;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: row;
+          flex-direction: row;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  gap: 8px;
+  border-radius: 8px;
+  border: 1px solid #F1F1F3;
+  background: #fcfcfd;
+  padding: 18px 24px;
+}
+.Courses_btn .Courses_btn_text {
+  color: #262626;
+  font-family: "Be Vietnam Pro";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 150%;
+  text-align: center;
+}
+
 .Header {
   display: -webkit-box;
   display: -ms-flexbox;
@@ -3215,4 +3247,263 @@ video {
   font-style: normal;
   font-weight: 400;
   line-height: 150%; /* 27px */
+}
+
+.Course_page_container_card {
+  width: 90%;
+  max-width: 1597px;
+  margin-inline: auto;
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 50px;
+  margin-block: 50px 150px;
+}
+.Course_page_container_card .Courses-page_sub_container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 50px;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 50px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  border-radius: 12px;
+  background: var(--Absolute-White, #fff);
+}
+.Course_page_container_card .Courses-page_sub_container .Courses_sub_container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 30px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+.Course_page_container_card .Courses-page_sub_container .Courses_sub_container .Courses_sub {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  gap: 50px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+.Course_page_container_card .Courses-page_sub_container .Courses_sub_container .Courses_sub .Courses_sub_text {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 10px;
+  -webkit-box-flex: 1;
+      -ms-flex: 1 0 0px;
+          flex: 1 0 0;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+.Course_page_container_card .Courses-page_sub_container .Courses_sub_container .Courses_sub .Courses_sub_text .Courses_text {
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  color: var(--Grey-15, #262626);
+  font-family: "Be Vietnam Pro";
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 150%; /* 36px */
+}
+.Course_page_container_card .Courses-page_sub_container .Courses_sub_container .Courses_sub .Courses_sub_text .Courses_paragraph {
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  color: var(--Grey-35, #59595a);
+  font-family: "Be Vietnam Pro";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%; /* 27px */
+}
+.Course_page_container_card .Courses-page_sub_container .Courses_sub_container .Course_image_container {
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+.Course_page_container_card .Courses-page_sub_container .Courses_sub_container .Course_image_container .Course_image {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.Course_page_container_card .Courses-page_sub_container .Courses_sub_container .Course_image_container .Course_image .Course_image1 {
+  display: block;
+  width: 100%;
+  height: 422px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border-radius: 8px;
+}
+.Course_page_container_card .Courses-page_sub_container .Courses_sub_container .Course_info_container {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+}
+.Course_page_container_card .Courses-page_sub_container .Courses_sub_container .Course_info_container .Course_down {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 10px;
+}
+.Course_page_container_card .Courses-page_sub_container .Courses_sub_container .Course_info_container .Course_down .Course_sub_down {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 10px 16px;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--White-95, #f1f1f3);
+  background: var(--Absolute-White, #fff);
+}
+.Course_page_container_card .Courses-page_sub_container .Courses_sub_container .Course_info_container .Course_down .Course_sub_down .Course_sub_down_text {
+  color: var(--Grey-35, #59595a);
+  font-family: "Be Vietnam Pro";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+}
+.Course_page_container_card .Courses-page_sub_container .Courses_sub_container .Course_info_container .Course_name {
+  color: var(--Grey-15, #262626);
+  font-family: "Be Vietnam Pro";
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: normal;
+}
+.Course_page_container_card .Courses-page_sub_container .Courses_page_sub_container_curr {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  border-radius: 10px;
+  border: 1px solid var(--White-95, #f1f1f3);
+}
+.Course_page_container_card .Courses-page_sub_container .Courses_page_sub_container_curr .Courses_sub_container_curr {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 24px 30px;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 10px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  border-bottom: 1px solid #F1F1F3;
+}
+.Course_page_container_card .Courses-page_sub_container .Courses_page_sub_container_curr .Courses_sub_container_curr .Courses_curr {
+  -webkit-box-flex: 1;
+      -ms-flex: 1 0 0px;
+          flex: 1 0 0;
+  color: var(--Grey-15, #262626);
+  font-family: "Be Vietnam Pro";
+  font-size: 22px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 150%; /* 33px */
+}
+.Course_page_container_card .Courses-page_sub_container .Courses_curr_card {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  padding: 30px 50px;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 50px;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  border-radius: 12px;
+  background: var(--Absolute-White, #fff);
+}
+.Course_page_container_card .Courses-page_sub_container .Courses_curr_card .Courses_curr_item {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: flex-start;
+  gap: 20px;
+  -webkit-box-flex: 1;
+      -ms-flex: 1 0 0px;
+          flex: 1 0 0;
+}
+.Course_page_container_card .Courses-page_sub_container .Courses_curr_card .Courses_curr_item .Courses_curr_item_number {
+  color: var(--Grey-15, #262626);
+  font-family: "Be Vietnam Pro";
+  font-size: 50px;
+  font-style: normal;
+  font-weight: 800;
+  line-height: 150%; /* 75px */
+}
+.Course_page_container_card .Courses-page_sub_container .Courses_curr_card .Courses_curr_item .Courses_curr_item_text {
+  color: var(--Grey-20, #333);
+  font-family: "Be Vietnam Pro";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 150%; /* 27px */
+}
+.Course_page_container_card .Courses-page_sub_container .Courses_curr_card .Courses_curr_line {
+  width: 1px;
+  height: 111px;
+  background: #f1f1f3;
 }
