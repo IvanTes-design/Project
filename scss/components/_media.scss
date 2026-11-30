@@ -1,9 +1,6 @@
 @use '../base/mixins' as *;
 @use '../base/variables' as *;
 
-// ===== KEYFRAMES =====
-
-// поява знизу: блок піднімається на 30px і з'являється
 @keyframes fadeUp {
   from {
     opacity: 0;
@@ -15,7 +12,6 @@
   }
 }
 
-// виїзд справа: меню з-за правого краю екрана
 @keyframes slideIn {
   from {
     transform: translateX(100%);
@@ -25,10 +21,10 @@
   }
 }
 
-// ===== БУРГЕР І МОБІЛЬНЕ МЕНЮ =====
+
 
 .Burger {
-  display: none; // на комп'ютері бургер прихований
+  display: none;
   background: none;
   border: none;
   font-size: 28px;
@@ -38,7 +34,7 @@
 
 .Mobile_menu {
   margin: 0;
-  inset: 0 0 0 auto; // притискаємо до правого краю
+  inset: 0 0 0 auto;
   max-width: 300px;
   width: 80%;
   height: 100vh;
@@ -47,10 +43,10 @@
   background: $absolute-white;
   box-shadow: -10px 0 40px rgba(0, 0, 0, 0.15);
   &:popover-open {
-    display: flex; // flex лише у відкритому стані, інакше меню було б видно завжди
+    display: flex;
     flex-direction: column;
     gap: 24px;
-    animation: slideIn 0.4s ease-out; // кейфрейм виїзду
+    animation: slideIn 0.4s ease-out;
   }
   &::backdrop {
     background: rgba(0, 0, 0, 0.3);
@@ -76,12 +72,9 @@
   }
 }
 
-// ===== ПЛАНШЕТ (≤ 1024px) =====
 
 @media (max-width: $desktop-m) {
-  // Hero: менші відступи і шрифти + кейфрейм появи
 
-    // хедер: меню ховаємо, показуємо бургер
   .Header .Navbar {
     grid-template-columns: auto 1fr auto;
     gap: 16px;
@@ -115,7 +108,6 @@
     animation-delay: 0.4s;
   }
 
-  // заголовки секцій 48px → 38px
   .Benefits .Benefit_container .Benefit_container_heading,
   .Courses .Courses_container .Courses_container_heading,
   .Testimonials .Testimonials_container .Testimonials_text_container .Our_Testimonials,
@@ -124,7 +116,6 @@
     font-size: 38px;
   }
 
-  // логотипи: сітка 4 колонки, роздільники ховаємо
   .Container_card {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -138,7 +129,6 @@
     margin-block: 60px;
   }
 
-  // Benefits: 2 колонки, менші відступи
   .Benefits .Benefit_card {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -150,7 +140,6 @@
     font-size: 56px;
   }
 
-  // Courses
   .Courses {
     margin-block: 80px 60px;
   }
@@ -158,7 +147,6 @@
     padding: 30px;
   }
 
-  // Testimonials
   .Testimonials .Testimonials_item .Item_card .Item_card_container {
     padding: 30px;
   }
@@ -166,7 +154,6 @@
     padding: 20px 30px;
   }
 
-  // Pricing
   .Price .Price_container_2 {
     padding: 30px;
     gap: 20px;
@@ -181,7 +168,6 @@
     padding: 0;
   }
 
-  // FAQ: колонки одна під одною
   .FAQ {
     flex-direction: column;
     padding: 40px;
@@ -199,7 +185,6 @@
     gap: 20px;
   }
 
-  // Footer: карта переїжджає в окремий рядок знизу
   .Footer .Footer_container {
     flex-wrap: wrap;
   }
@@ -217,10 +202,7 @@
   }
 }
 
-// ===== ТЕЛЕФОН (≤ 768px) =====
-
 @media (max-width: $laptop) {
-  // хедер: ховаємо меню і Sign Up, показуємо бургер
    .Buttons_conteiner_2 .Buttons_conteiner_text {
     display: none;
   }
@@ -228,7 +210,7 @@
     padding: 8px 18px;
   }
 
-  // Hero
+
   .Hero_section .Container .Abstract_line {
     display: none;
   }
@@ -254,7 +236,6 @@
     align-self: stretch;
   }
 
-  // заголовки секцій 38px → 30px
   .Benefits .Benefit_container .Benefit_container_heading,
   .Courses .Courses_container .Courses_container_heading,
   .Testimonials .Testimonials_container .Testimonials_text_container .Our_Testimonials,
@@ -263,13 +244,11 @@
     font-size: 30px;
   }
 
-  // логотипи: 2 колонки
   .Container_card {
     grid-template-columns: repeat(2, 1fr);
     padding: 16px;
   }
 
-  // усі сітки карточок в 1 колонку, кнопка View All під текстом
   .Benefits .Benefit_card,
   .Courses .Courses_list,
   .Testimonials_item_1,
@@ -278,7 +257,6 @@
     grid-template-columns: 1fr;
   }
 
-  // теги курсу: автор переходить на новий рядок
   .Courses .Courses_list .Course_card .Course_container {
     grid-template-columns: auto auto;
     justify-content: start;
@@ -289,7 +267,6 @@
     justify-self: start;
   }
 
-  // заголовок + кнопка одне під одним
   .Testimonials .Testimonials_container,
   .Price .Price_container_1 {
     flex-direction: column;
@@ -299,13 +276,11 @@
     align-self: flex-start;
   }
 
-  // Pricing: карточки одна під одною
   .Price .Price_container_2 {
     flex-direction: column;
     padding: 16px;
   }
 
-  // FAQ
   .FAQ {
     padding: 20px;
   }
@@ -317,7 +292,6 @@
     padding: 16px 20px;
   }
 
-  // Footer: усе в колонку, посилання переносяться
   .Footer .Footer_container {
     flex-direction: column;
   }
@@ -332,8 +306,103 @@
     gap: 12px;
   }
 
-  // форми Sign Up / Login
   .Popover {
     padding: 24px;
   }
 }
+
+@media (max-width: $desktop-m) {
+  .Course_page_container {
+    gap: 40px;
+    padding: 60px 0 40px;
+  }
+  .Course_page_container .Left {
+    font-size: 38px;
+  }
+  .Course_page_container_card {
+    margin-block: 30px 80px;
+  }
+  .Course_page_container_card .Courses-page_sub_container {
+    padding: 30px;
+    gap: 30px;
+  }
+  .Course_page_container_card .Courses-page_sub_container .Courses_sub_container .Course_image_container .Course_image .Course_image1 {
+    height: 260px;
+  }
+  .Course_page_container_card .Courses-page_sub_container .Courses_curr_card {
+    padding: 20px 30px;
+    gap: 20px;
+  }
+  .Course_page_container_card .Courses-page_sub_container .Courses_curr_card .Courses_curr_item .Courses_curr_item_number {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: $laptop) {
+  .Course_page_container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 40px 0 30px;
+  }
+  .Course_page_container .Left,
+  .Course_page_container .Right {
+    flex: none;
+  }
+  .Course_page_container .Left {
+    font-size: 28px;
+  }
+
+  .Course_page_container_card .Courses-page_sub_container {
+    padding: 20px;
+  }
+
+  .Course_page_container_card .Courses-page_sub_container .Courses_sub_container .Courses_sub {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+  .Course_page_container_card .Courses-page_sub_container .Courses_sub_container .Courses_sub .Courses_sub_text .Courses_text {
+    font-size: 20px;
+  }
+  .Course_page_container_card .Courses-page_sub_container .Courses_sub_container .Courses_sub .Courses_sub_text .Courses_paragraph {
+    font-size: 16px;
+  }
+
+  .Course_page_container_card .Courses-page_sub_container .Courses_sub_container .Course_image_container .Course_image {
+    gap: 10px;
+  }
+  .Course_page_container_card .Courses-page_sub_container .Courses_sub_container .Course_image_container .Course_image .Course_image1 {
+    height: 100px;
+  }
+
+  .Course_page_container_card .Courses-page_sub_container .Courses_sub_container .Course_info_container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+
+  .Course_page_container_card .Courses-page_sub_container .Courses_page_sub_container_curr .Courses_sub_container_curr {
+    padding: 16px 20px;
+  }
+  .Course_page_container_card .Courses-page_sub_container .Courses_curr_card {
+    flex-direction: column;
+    padding: 0 20px;
+    gap: 0;
+  }
+  .Course_page_container_card .Courses-page_sub_container .Courses_curr_card .Courses_curr_item {
+    flex: none;
+    gap: 8px;
+    padding: 20px 0;
+  }
+
+  .Course_page_container_card .Courses-page_sub_container .Courses_curr_card .Courses_curr_line {
+    display: none;
+  }
+
+  .Course_page_container_card .Courses-page_sub_container .Courses_curr_card .Courses_curr_line + .Courses_curr_item {
+    border-top: 1px solid $white-95;
+  }
+}
+
