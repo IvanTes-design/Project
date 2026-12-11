@@ -73,7 +73,7 @@
   @include flex($align: flex-start);
   @include border($radius: 12px, $b_color: $white-95, $bg_color: $white-99);
   padding: 30px;
-   a img {
+  a img {
     transform-origin: right center;
     transition: transform 0.8s ease-out;
   }

@@ -1,0 +1,58 @@
+@use '../base/variables' as *;
+@use '../base/mixins' as *;
+
+.Open_lessons {
+  @include container;
+  @include grid_card(2, 30px);
+  margin-block: 100px 150px;
+  .Open_card {
+    @include flex($direction: column, $gap: 50px);
+    @include border($radius: 12px);
+    padding: 50px;
+    .Open_card_number {
+      @include button_header($grey-15, 80px, 700, 100%);
+      align-self: flex-end;
+    }
+    .Open_card_title {
+      @include button_header($grey-20, 24px, 600, 150%);
+    }
+    .Open_lesson_list {
+      @include flex($direction: column, $gap: 20px);
+      .Open_lesson {
+        @include flex($justify: space-between, $align: center, $gap: 20px);
+        @include border($b_color: $white-95);
+        padding: 30px;
+        transition: border-color 0.3s;
+        &:hover {
+          border-color: $orange-90;
+        }
+        &:hover .Open_lesson_time {
+          background: $orange-95;
+        }
+        .Open_lesson_text {
+          @include flex($direction: column, $gap: 4px);
+          .Open_lesson_title {
+            @include button_header($grey-20, 20px, 500, 150%);
+          }
+          .Open_lesson_number {
+            @include button_header($grey-35, 18px, 400, 150%);
+          }
+        }
+        .Open_lesson_time {
+          @include flex($align: center, $align-self: center, $gap: 4px);
+          @include button_header($grey-30, 18px, 400, 150%);
+          flex-shrink: 0;
+          white-space: nowrap;
+          padding: 10px 14px;
+          border-radius: 6px;
+          background: $white-97;
+          transition: background 0.3s;
+          img {
+            width: 24px;
+            height: 24px;
+          }
+        }
+      }
+    }
+  }
+}

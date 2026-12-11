@@ -336,6 +336,16 @@
   .Course_page_container_card .Courses-page_sub_container .Courses_curr_card .Courses_curr_item .Courses_curr_item_number {
     font-size: 36px;
   }
+  .Open_lessons .Open_card {
+    padding: 30px;
+    gap: 30px;
+  }
+  .Open_lessons .Open_card .Open_card_number {
+    font-size: 56px;
+  }
+  .Open_lessons .Open_card .Open_lesson_list .Open_lesson {
+    padding: 20px;
+  }
 }
 
 @media (max-width: $laptop) {
@@ -403,6 +413,22 @@
 
   .Course_page_container_card .Courses-page_sub_container .Courses_curr_card .Courses_curr_line + .Courses_curr_item {
     border-top: 1px solid $white-95;
+  }
+
+  .Open_lessons {
+    grid-template-columns: 1fr;
+    margin-block: 50px 80px;
+  }
+  .Open_lessons .Open_card {
+    padding: 20px;
+  }
+  .Open_lessons .Open_card .Open_lesson_list .Open_lesson {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+  }
+  .Open_lessons .Open_card .Open_lesson_list .Open_lesson .Open_lesson_time {
+    align-self: flex-start;
   }
 }
 

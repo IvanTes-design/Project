@@ -3208,6 +3208,174 @@ video {
   background: #f1f1f3;
 }
 
+.Open_lessons {
+  width: 90%;
+  max-width: 1597px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  margin-block: 100px 150px;
+}
+.Open_lessons .Open_card {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: start;
+      -ms-flex-pack: start;
+          justify-content: start;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: start;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  gap: 50px;
+  border-radius: 12px;
+  border: none;
+  background: #fff;
+  padding: 50px;
+}
+.Open_lessons .Open_card .Open_card_number {
+  color: #262626;
+  font-family: "Be Vietnam Pro";
+  font-size: 80px;
+  font-style: normal;
+  font-weight: 700;
+  line-height: 100%;
+  -ms-flex-item-align: end;
+      align-self: flex-end;
+}
+.Open_lessons .Open_card .Open_card_title {
+  color: #333;
+  font-family: "Be Vietnam Pro";
+  font-size: 24px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 150%;
+}
+.Open_lessons .Open_card .Open_lesson_list {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: start;
+      -ms-flex-pack: start;
+          justify-content: start;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: start;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  gap: 20px;
+}
+.Open_lessons .Open_card .Open_lesson_list .Open_lesson {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: justify;
+      -ms-flex-pack: justify;
+          justify-content: space-between;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: row;
+          flex-direction: row;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  gap: 20px;
+  border-radius: 8px;
+  border: 1px solid #F1F1F3;
+  background: #fff;
+  padding: 30px;
+  -webkit-transition: border-color 0.3s;
+  transition: border-color 0.3s;
+}
+.Open_lessons .Open_card .Open_lesson_list .Open_lesson:hover {
+  border-color: #ffeacc;
+}
+.Open_lessons .Open_card .Open_lesson_list .Open_lesson:hover .Open_lesson_time {
+  background: #fff4e5;
+}
+.Open_lessons .Open_card .Open_lesson_list .Open_lesson .Open_lesson_text {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: start;
+      -ms-flex-pack: start;
+          justify-content: start;
+  -webkit-box-align: start;
+      -ms-flex-align: start;
+          align-items: start;
+  -webkit-box-orient: vertical;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: column;
+          flex-direction: column;
+  -ms-flex-item-align: stretch;
+      align-self: stretch;
+  gap: 4px;
+}
+.Open_lessons .Open_card .Open_lesson_list .Open_lesson .Open_lesson_text .Open_lesson_title {
+  color: #333;
+  font-family: "Be Vietnam Pro";
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 150%;
+}
+.Open_lessons .Open_card .Open_lesson_list .Open_lesson .Open_lesson_text .Open_lesson_number {
+  color: #59595a;
+  font-family: "Be Vietnam Pro";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+}
+.Open_lessons .Open_card .Open_lesson_list .Open_lesson .Open_lesson_time {
+  display: -webkit-box;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-box-pack: start;
+      -ms-flex-pack: start;
+          justify-content: start;
+  -webkit-box-align: center;
+      -ms-flex-align: center;
+          align-items: center;
+  -webkit-box-orient: horizontal;
+  -webkit-box-direction: normal;
+      -ms-flex-direction: row;
+          flex-direction: row;
+  -ms-flex-item-align: center;
+      align-self: center;
+  gap: 4px;
+  color: #4c4c4d;
+  font-family: "Be Vietnam Pro";
+  font-size: 18px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 150%;
+  -ms-flex-negative: 0;
+      flex-shrink: 0;
+  white-space: nowrap;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: #F7F7F8;
+  -webkit-transition: background 0.3s;
+  transition: background 0.3s;
+}
+.Open_lessons .Open_card .Open_lesson_list .Open_lesson .Open_lesson_time img {
+  width: 24px;
+  height: 24px;
+}
+
 @-webkit-keyframes fadeUp {
   from {
     opacity: 0;
@@ -3622,6 +3790,16 @@ video {
   .Course_page_container_card .Courses-page_sub_container .Courses_curr_card .Courses_curr_item .Courses_curr_item_number {
     font-size: 36px;
   }
+  .Open_lessons .Open_card {
+    padding: 30px;
+    gap: 30px;
+  }
+  .Open_lessons .Open_card .Open_card_number {
+    font-size: 56px;
+  }
+  .Open_lessons .Open_card .Open_lesson_list .Open_lesson {
+    padding: 20px;
+  }
 }
 @media (max-width: 768px) {
   .Course_page_container {
@@ -3702,5 +3880,26 @@ video {
   }
   .Course_page_container_card .Courses-page_sub_container .Courses_curr_card .Courses_curr_line + .Courses_curr_item {
     border-top: 1px solid #F1F1F3;
+  }
+  .Open_lessons {
+    grid-template-columns: 1fr;
+    margin-block: 50px 80px;
+  }
+  .Open_lessons .Open_card {
+    padding: 20px;
+  }
+  .Open_lessons .Open_card .Open_lesson_list .Open_lesson {
+    -webkit-box-orient: vertical;
+    -webkit-box-direction: normal;
+        -ms-flex-direction: column;
+            flex-direction: column;
+    -webkit-box-align: start;
+        -ms-flex-align: start;
+            align-items: flex-start;
+    padding: 20px;
+  }
+  .Open_lessons .Open_card .Open_lesson_list .Open_lesson .Open_lesson_time {
+    -ms-flex-item-align: start;
+        align-self: flex-start;
   }
 }
