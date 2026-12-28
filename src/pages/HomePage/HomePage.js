@@ -1,3 +1,5 @@
+import "./HomePage.scss"
+
 export function HomePage() {
   return /*html*/ `
     <section class="Hero_section" id="home">

@@ -1,6 +1,5 @@
-@use './buttons' as *;
-@use '../base/mixins' as *;
-@use '../base/variables' as *;
+@use '@/styles/base/mixins' as *;
+@use '@/styles/base/variables' as *;
 
 .Footer {
   @include flex($align: flex-start, $direction: column, $gap: 50px);

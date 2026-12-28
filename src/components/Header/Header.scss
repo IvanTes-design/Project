@@ -1,6 +1,5 @@
-@use './buttons' as *;
-@use '../base/mixins' as *;
-@use '../base/variables' as *;
+@use '@/styles/base/mixins' as *;
+@use '@/styles/base/variables' as *;
 
 .Header {
   @include flex($align: center, $direction: column);

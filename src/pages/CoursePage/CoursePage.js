@@ -1,3 +1,5 @@
+import "./CoursePage.scss"
+
 export function CoursePage() {
   return /*html*/ `
     <div class="Course_page_container">

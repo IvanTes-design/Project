@@ -1,3 +1,5 @@
+import "./Popups.scss"
+
 export function Popups(){
     return /*html*/ `
     <div class="Popover" id="signup" popover>
