@@ -1,19 +1,27 @@
 import '@/styles/global.scss';
 import { Footer, Header, Main, Popups } from '@/components/index.js';
 import { renderPage } from '@/app/index.js';
-import { CoursePage, CoursesPage, HomePage } from '@/pages/index.js';
+import {
+  AboutPage,
+  ContactPage,
+  CoursePage,
+  CoursesPage,
+  HomePage,
+  PricingPage,
+} from '@/pages/index.js';
 import '@/styles/components/_media.scss';
 
-// яка назва відповідає якій сторінці
 const pages = {
   home: HomePage,
   courses: CoursesPage,
   course: CoursePage,
+  about: AboutPage,
+  pricing: PricingPage,
+  contact: ContactPage,
 };
 
 const appElement = document.querySelector('#app');
 
-// 1. збираємо каркас
 appElement.innerHTML = `
   ${Header()}
   ${Main()}
@@ -21,6 +29,5 @@ appElement.innerHTML = `
   ${Popups()}
 `;
 
-// 2. читаємо data-page з HTML і показуємо потрібну сторінку
 const page = pages[appElement.dataset.page];
 renderPage(page());

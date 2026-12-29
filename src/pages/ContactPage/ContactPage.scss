@@ -1,0 +1,180 @@
+@use '@/styles/base/mixins' as *;
+@use '@/styles/base/variables' as *;
+
+.Contact {
+  @include container;
+  @include border($radius: 12px);
+  display: grid;
+  grid-template-columns: 1fr 520px;
+  overflow: hidden;
+  margin-block: 100px 150px;
+}
+
+.Contact_form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  align-content: center;
+  gap: 30px;
+  padding: 80px;
+  .Contact_label {
+    @include flex($direction: column, $align: stretch, $gap: 16px);
+    @include button_header($grey-15, 18px, 500, 150%);
+  }
+  .Contact_label_wide {
+    grid-column: 1 / -1;
+  }
+  .Contact_input {
+    @include border($b_color: $white-95, $bg_color: $white-99);
+    @include button_header($grey-15, 18px, 400, 20px);
+    width: 100%;
+    padding: 23px 20px;
+    &::placeholder {
+      color: $grey-40;
+      opacity: 1;
+    }
+    &:focus {
+      outline: none;
+      border-color: $orange-50;
+    }
+  }
+  .Contact_textarea {
+    height: 170px;
+    resize: vertical;
+  }
+  .Contact_btn {
+    @include button_header($absolute-white, 18px, 500, 150%);
+    @include btn_hover;
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin-top: 20px;
+    padding: 18px 24px;
+    border: none;
+    border-radius: 10px;
+    background: $orange-50;
+    color: $absolute-white;
+  }
+}
+
+.Contact_info {
+  display: grid;
+  gap: 50px;
+  padding: 80px;
+  border-left: 1px solid $white-95;
+  .Contact_card {
+    @include flex($direction: column, $justify: center, $align: center, $gap: 20px);
+    @include border($b_color: $white-95, $bg_color: $white-99);
+    @include button_header($grey-30, 18px, 400, 150%);
+    padding: 27px;
+    text-align: center;
+    overflow-wrap: anywhere;
+    transition: border-color 0.3s;
+    &:hover {
+      border-color: $orange-50;
+    }
+  }
+  .Contact_icon {
+    @include border($b_color: $white-95, $bg_color: $white-97);
+    display: block;
+    padding: 13px;
+    img {
+      display: block;
+      width: 24px;
+      height: 24px;
+    }
+  }
+  .Contact_social {
+    @include flex($gap: 14px, $align-self: center);
+  }
+}
+@media (max-width: 1440px) {
+  .Contact {
+    grid-template-columns: 1fr 410px;
+    margin-block: 80px;
+  }
+  .Contact_form {
+    gap: 24px;
+    padding: 60px;
+    .Contact_label {
+      gap: 12px;
+      font-size: 16px;
+    }
+    .Contact_input {
+      font-size: 16px;
+      padding: 19px 20px;
+      border-radius: 6px;
+    }
+    .Contact_textarea {
+      height: 138px;
+    }
+    .Contact_btn {
+      font-size: 14px;
+      margin-top: 16px;
+      padding: 14px 20px;
+      border-radius: 6px;
+    }
+  }
+  .Contact_info {
+    gap: 24px;
+    padding: 60px;
+    .Contact_card {
+      gap: 14px;
+      font-size: 16px;
+      border-radius: 6px;
+    }
+    .Contact_icon {
+      padding: 11px;
+      border-radius: 6px;
+      img {
+        width: 20px;
+        height: 20px;
+      }
+    }
+    .Contact_social {
+      gap: 10px;
+    }
+  }
+}
+
+
+@media (max-width: $desktop-m) {
+  .Contact {
+    grid-template-columns: 1fr;
+  }
+  .Contact_form {
+    padding: 40px;
+  }
+  .Contact_info {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 40px;
+    border-left: none;
+    border-top: 1px solid $white-95;
+  }
+}
+
+
+@media (max-width: $laptop) {
+  .Contact {
+    margin-block: 50px;
+  }
+  .Contact_form {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    padding: 30px;
+    .Contact_label,
+    .Contact_input {
+      font-size: 14px;
+    }
+    .Contact_btn {
+      justify-self: stretch;
+      margin-top: 10px;
+    }
+  }
+  .Contact_info {
+    grid-template-columns: 1fr;
+    padding: 30px;
+    .Contact_card {
+      font-size: 14px;
+    }
+  }
+}

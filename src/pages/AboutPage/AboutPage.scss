@@ -1,0 +1,206 @@
+@use '@/styles/base/mixins' as *;
+@use '@/styles/base/variables' as *;
+
+.About_section {
+  @include container;
+  margin-top: 100px;
+  & + .About_section {
+    margin-top: 177px;
+  }
+  .About_section_title {
+    @include button_header($grey-20, 48px, 500, 150%);
+    margin-bottom: 6px;
+  }
+  .About_section_text {
+    @include button_header($grey-35, 18px, 400, 150%);
+    margin-bottom: 80px;
+  }
+}
+
+.About_cards {
+  @include grid_card(2, 30px);
+}
+
+.About_card {
+  @include flex($direction: column, $align: flex-start, $gap: 30px);
+  @include border($radius: 12px);
+  padding: 50px;
+  .About_card_icon {
+    @include flex($justify: center, $align: center, $align-self: flex-start);
+    @include border($radius: 8px, $b_color: $orange-90, $bg_color: $orange-97);
+    width: 66px;
+    height: 66px;
+    img {
+      max-width: 34px;
+      max-height: 36px;
+    }
+  }
+  .About_card_title {
+    @include button_header($grey-15, 24px, 500, 150%);
+    margin-bottom: -16px;
+  }
+  .About_card_text {
+    @include button_header($grey-35, 18px, 400, 150%);
+  }
+}
+
+.About_cta {
+  @include container;
+  @include flex($justify: space-between, $align: center, $gap: 300px);
+  @include border($radius: 12px);
+  position: relative;
+  overflow: hidden;
+  padding: 80px;
+  margin-block: 80px 150px;
+  .About_cta_image {
+    position: absolute;
+    top: -61px;
+    right: 193px;
+    width: 445px;
+    height: 445px;
+  }
+  .About_cta_content {
+    position: relative;
+    flex: 1 0 0;
+  }
+  .About_cta_title {
+    @include button_header($grey-15, 48px, 600, 120%);
+    margin-bottom: 20px;
+    span {
+      color: $orange-50;
+    }
+  }
+  .About_cta_text {
+    @include button_header($grey-30, 18px, 400, 150%);
+  }
+  .About_cta_btn {
+    @include button_header($absolute-white, 18px, 600, 150%);
+    @include btn_hover;
+    position: relative;
+    flex-shrink: 0;
+    padding: 18px 24px;
+    border: none;
+    border-radius: 8px;
+    background: $orange-50;
+    color: $absolute-white;
+  }
+}
+
+@media (max-width: 1440px) {
+  .About_section {
+    margin-top: 80px;
+    & + .About_section {
+      margin-top: 100px;
+    }
+    .About_section_title {
+      font-size: 30px;
+    }
+    .About_section_text {
+      font-size: 16px;
+      margin-bottom: 60px;
+    }
+  }
+  .About_cards {
+    gap: 20px;
+  }
+  .About_card {
+    gap: 24px;
+    padding: 40px;
+    border-radius: 10px;
+    .About_card_icon {
+      width: 62px;
+      height: 62px;
+      img {
+        max-width: 28px;
+        max-height: 29px;
+      }
+    }
+    .About_card_title {
+      font-size: 20px;
+      margin-bottom: -14px;
+    }
+    .About_card_text {
+      font-size: 16px;
+    }
+  }
+  .About_cta {
+    padding: 60px;
+    margin-block: 60px 100px;
+    border-radius: 10px;
+    .About_cta_image {
+      top: -81px;
+      right: 151px;
+    }
+    .About_cta_title {
+      font-size: 38px;
+      margin-bottom: 14px;
+    }
+    .About_cta_text {
+      font-size: 16px;
+    }
+    .About_cta_btn {
+      font-size: 14px;
+      padding: 14px 20px;
+      border-radius: 6px;
+    }
+  }
+}
+
+@media (max-width: $desktop-m) {
+  .About_cta {
+    gap: 120px;
+  }
+}
+
+@media (max-width: $laptop) {
+  .About_section,
+  .About_section + .About_section {
+    margin-top: 50px;
+  }
+  .About_section {
+    .About_section_title {
+      font-size: 24px;
+    }
+    .About_section_text {
+      font-size: 14px;
+      margin-bottom: 50px;
+    }
+  }
+  .About_cards {
+    grid-template-columns: 1fr;
+  }
+  .About_card {
+    padding: 30px;
+    .About_card_title {
+      font-size: 18px;
+      margin-bottom: -18px;
+    }
+    .About_card_text {
+      font-size: 14px;
+    }
+  }
+  .About_cta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 30px;
+    margin-block: 50px;
+    .About_cta_image {
+      top: auto;
+      right: -33px;
+      bottom: -92px;
+      width: 235px;
+      height: 235px;
+    }
+    .About_cta_content {
+      flex: none;
+    }
+    .About_cta_title {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+    .About_cta_text {
+      font-size: 14px;
+    }
+  }
+}

@@ -1,0 +1,226 @@
+@use '@/styles/base/mixins' as *;
+@use '@/styles/base/variables' as *;
+
+.Pricing {
+  @include container;
+  @include flex($direction: column, $align: center, $gap: 50px);
+  margin-block: 100px 150px;
+}
+
+
+.Pricing_tabs {
+  @include flex($align: center, $align-self: center);
+  @include border($radius: 8px);
+  padding: 12px;
+  .Pricing_tab {
+    @include button_header($grey-30, 18px, 500, 150%);
+    padding: 14px 30px;
+    border: none;
+    border-radius: 6px;
+    background: none;
+    cursor: pointer;
+    transition:
+      background 0.3s,
+      color 0.3s;
+    &:hover {
+      color: $orange-50;
+    }
+  }
+  .Pricing_tab_active,
+  .Pricing_tab_active:hover {
+    background: $orange-50;
+    color: $absolute-white;
+  }
+}
+
+
+.Pricing_cards {
+  @include grid_card(2, 30px);
+  @include border($radius: 12px);
+  align-self: stretch;
+  padding: 80px;
+}
+
+.Pricing_card {
+  @include flex($direction: column, $align: stretch);
+  @include border($radius: 12px, $b_color: $white-95, $bg_color: $white-99);
+  padding: 50px 30px 30px;
+
+  .Pricing_name {
+    @include border($radius: 6px, $b_color: $orange-90, $bg_color: $orange-97);
+    @include button_header($grey-15, 22px, 500, 169%);
+    padding: 11px 22px;
+    text-align: center;
+  }
+  .Pricing_price {
+    @include flex($justify: center, $align: flex-end);
+    margin-block: 50px;
+    .Pricing_number {
+      @include button_header($grey-15, 80px, 600, 73%);
+    }
+    .Pricing_period {
+      @include button_header($grey-30, 20px, 500, 73%);
+    }
+  }
+  .Pricing_features {
+    @include border($radius: 14px 14px 0 0, $b_color: $white-95);
+    flex: 1;
+    padding: 40px;
+    .Pricing_features_title {
+      @include button_header($grey-15, 20px, 500, 150%);
+      margin-bottom: 30px;
+      text-align: center;
+    }
+  }
+  .Pricing_list {
+    @include flex($direction: column, $align: stretch, $gap: 20px);
+    padding: 0 30px;
+  }
+  .Pricing_feature {
+    @include flex($align: center, $gap: 12px);
+    @include border($b_color: $white-95);
+    @include button_header($grey-30, 18px, 400, 150%);
+    padding: 13px;
+    &::before {
+      content: '✓';
+      @include flex($justify: center, $align: center, $align-self: center);
+      flex-shrink: 0;
+      width: 32px;
+      height: 32px;
+      border-radius: 6px;
+      background: $orange-95;
+      color: $grey-15;
+    }
+  }
+  .Pricing_feature_off::before {
+    content: '✕';
+    box-sizing: border-box;
+    border: 1px solid $white-95;
+    background: none;
+    font-size: 14px;
+  }
+  .Pricing_btn {
+    @include button_header($absolute-white, 18px, 600, 150%);
+    padding: 20px 24px;
+    border: none;
+    border-radius: 0 0 8px 8px;
+    background: $orange-50;
+    cursor: pointer;
+    transition: background 0.3s;
+    &:hover {
+      background: rgba(255, 149, 0, 0.8);
+    }
+  }
+}
+
+
+@media (max-width: 1440px) {
+  .Pricing {
+    margin-block: 80px 100px;
+  }
+  .Pricing_tabs .Pricing_tab {
+    font-size: 14px;
+    padding: 12px 24px;
+  }
+  .Pricing_cards {
+    padding: 50px;
+  }
+  .Pricing_card {
+    padding: 40px 24px 24px;
+    .Pricing_name {
+      font-size: 18px;
+      padding: 9px 22px;
+      border-radius: 4px;
+    }
+    .Pricing_price {
+      .Pricing_number {
+        font-size: 60px;
+      }
+      .Pricing_period {
+        font-size: 16px;
+      }
+    }
+    .Pricing_features {
+      padding: 30px;
+      .Pricing_features_title {
+        font-size: 18px;
+        margin-bottom: 24px;
+      }
+    }
+    .Pricing_feature {
+      gap: 8px;
+      font-size: 14px;
+      padding: 11px;
+      border-radius: 6px;
+      &::before {
+        width: 24px;
+        height: 24px;
+        border-radius: 4px;
+      }
+    }
+    .Pricing_feature_off::before {
+      font-size: 12px;
+    }
+    .Pricing_btn {
+      font-size: 14px;
+      padding: 18px 24px;
+    }
+  }
+}
+
+
+@media (max-width: $desktop-m) {
+  .Pricing_cards {
+    gap: 20px;
+    padding: 30px;
+  }
+  .Pricing_card {
+    .Pricing_features {
+      padding: 20px;
+    }
+    .Pricing_list {
+      padding: 0;
+    }
+  }
+}
+
+
+@media (max-width: $laptop) {
+  .Pricing {
+    gap: 40px;
+    margin-block: 50px;
+  }
+  .Pricing_cards {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 20px;
+  }
+  .Pricing_card {
+    padding: 30px 20px 20px;
+    .Pricing_name {
+      font-size: 16px;
+      padding: 8px 22px;
+    }
+    .Pricing_price {
+      margin-block: 30px;
+      .Pricing_number {
+        font-size: 50px;
+      }
+      .Pricing_period {
+        font-size: 14px;
+      }
+    }
+    .Pricing_features {
+      border-radius: 10px 10px 0 0;
+      .Pricing_features_title {
+        margin-bottom: 20px;
+      }
+    }
+    .Pricing_feature {
+      align-items: flex-start;
+      &::before {
+        align-self: flex-start;
+      }
+    }
+  }
+}

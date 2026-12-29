@@ -59,9 +59,9 @@ export function Footer() {
             <div class="Footer_container_home">
               <h2 class="Footer_container_home1">About Us</h2>
               <div class="Footer_container_home_btn">
-                <a class="Footer_container_home_btn_text" href="./index.html#about">Company</a>
-                <a class="Footer_container_home_btn_text" href="./index.html#about">Achievements</a>
-                <a class="Footer_container_home_btn_text" href="./index.html#about">Our Goals</a>
+                <a class="Footer_container_home_btn_text" href="./about.html">Company</a>
+                <a class="Footer_container_home_btn_text" href="./about.html#achievements">Achievements</a>
+                <a class="Footer_container_home_btn_text" href="./about.html#goals">Our Goals</a>
               </div>
             </div>
             <div class="Footer_container_home">

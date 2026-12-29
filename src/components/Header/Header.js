@@ -1,4 +1,4 @@
-import "./Header.scss"
+import './Header.scss';
 
 export function Header() {
   return /*html*/ `
@@ -12,11 +12,11 @@ export function Header() {
             <img class="Navbar_conteiner_image" src="./assets/icon/shape-17.svg" alt="" />
           </a>
           <div class="Buttons_conteiner">
-            <a class="Buttons_conteiner_button" href="#home">Home</a>
+            <a class="Buttons_conteiner_button" href="./index.html">Home</a>
             <a class="Buttons_conteiner_button" href="./courses.html">Courses</a>
-            <a class="Buttons_conteiner_button" href="#about">About Us</a>
-            <a class="Buttons_conteiner_button" href="#pricing">Pricing</a>
-            <a class="Buttons_conteiner_button" href="#contact">Contact</a>
+            <a class="Buttons_conteiner_button" href="./about.html">About Us</a>
+            <a class="Buttons_conteiner_button" href="./pricing.html">Pricing</a>
+            <a class="Buttons_conteiner_button" href="./contact.html">Contact</a>
           </div>
           <div class="Buttons_conteiner_2">
             <button class="Buttons_conteiner_text" popovertarget="signup">Sign Up</button>
@@ -36,11 +36,11 @@ export function Header() {
         >
           ✕
         </button>
-        <a class="Mobile_menu_link" href="./index.html#home">Home</a>
+        <a class="Mobile_menu_link" href="./index.html">Home</a>
         <a class="Mobile_menu_link" href="./courses.html">Courses</a>
-        <a class="Mobile_menu_link" href="./index.html#about">About Us</a>
-        <a class="Mobile_menu_link" href="./index.html#pricing">Pricing</a>
-        <a class="Mobile_menu_link" href="#contact">Contact</a>
+        <a class="Mobile_menu_link" href="./about.html">About Us</a>
+        <a class="Mobile_menu_link" href="./pricing.html">Pricing</a>
+        <a class="Mobile_menu_link" href="./contact.html">Contact</a>
         <button class="Mobile_menu_signup" popovertarget="signup">Sign Up</button>
       </nav>
   `;
