@@ -1,0 +1,22 @@
+@use '@/styles/base/mixins' as *;
+
+.Form_error {
+  @include button_header(var(--error), 14px, 400, 140%);
+  &:empty {
+    display: none;
+  }
+}
+
+.Form_success {
+  @include button_header(var(--success), 16px, 500, 150%);
+  grid-column: 1 / -1;
+  text-align: center;
+  &:empty {
+    display: none;
+  }
+}
+
+.Contact_form .Contact_input[aria-invalid='true'],
+.Popover .Popover_input[aria-invalid='true'] {
+  border-color: var(--error);
+}
