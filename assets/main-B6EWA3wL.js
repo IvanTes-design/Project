@@ -58,7 +58,7 @@
           </div>
         </div>
       </section>
-  `}var t=`skillbridge-theme`;function n(e){let t=document.querySelector(`.Theme_btn`),n=e===`dark`;document.documentElement.dataset.theme=e,t.textContent=n?`☀`:`☾`,t.setAttribute(`aria-pressed`,n)}var r={home:function(){return`
+  `}var t=`skillbridge-theme`;function n(e){let t=document.querySelector(`.Theme_btn`),n=e===`dark`;document.documentElement.dataset.theme=e,t.textContent=n?`☀`:`☾`,t.setAttribute(`aria-pressed`,n)}var r=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,i=/^\+?[\d\s()-]{9,}$/,a={name:e=>e.length<2?`Enter at least 2 characters`:``,firstName:e=>e.length<2?`Enter at least 2 characters`:``,lastName:e=>e.length<2?`Enter at least 2 characters`:``,email:e=>r.test(e)?``:`Enter a valid email, like you@example.com`,phone:e=>e===``||i.test(e)?``:`Enter a valid phone number`,subject:e=>e.length<3?`Enter at least 3 characters`:``,message:e=>e.length<10?`Enter at least 10 characters`:``,password:e=>e.length<8?`Password must be at least 8 characters`:``};function o(e){let t=e.name===`password`?e.value:e.value.trim(),n=a[e.name](t);return function(e,t){let n=e.parentElement.querySelector(`.Form_error`);n||(n=document.createElement(`span`),n.className=`Form_error`,e.after(n)),n.textContent=t,e.setAttribute(`aria-invalid`,t!==``)}(e,n),n===``}function s(e,t){let n=e.querySelector(`.Form_success`);n||(n=document.createElement(`p`),n.className=`Form_success`,n.setAttribute(`role`,`status`),e.append(n)),n.textContent=t}var c={home:function(){return`
     <section class="Hero_section" id="home">
         <div class="Container">
           <div class="Sub_container">
@@ -1418,7 +1418,7 @@
         </div>
       </div>
     </section>
-  `}},i=document.querySelector(`#app`);i.innerHTML=`
+  `}},l=document.querySelector(`#app`);l.innerHTML=`
   
     <header class="Header">
         <!-- <div class="Top_banner">
@@ -1647,4 +1647,4 @@
         </form>
       </div>
     
-`,function(e){let t=document.querySelector(`#route-outlet`);if(!t)throw Error(`Елемент #route-outlet не знайдено`);t.innerHTML=e}((0,r[i.dataset.page])()),function(){let e=function(){let e=localStorage.getItem(t);return e===`light`||e===`dark`?e:window.matchMedia(`(prefers-color-scheme: dark)`).matches?`dark`:`light`}();n(e),document.querySelector(`.Theme_btn`).addEventListener(`click`,()=>{e=e===`dark`?`light`:`dark`,localStorage.setItem(t,e),n(e)})}();
+`,function(e){let t=document.querySelector(`#route-outlet`);if(!t)throw Error(`Елемент #route-outlet не знайдено`);t.innerHTML=e}((0,c[l.dataset.page])()),function(){let e=function(){let e=localStorage.getItem(t);return e===`light`||e===`dark`?e:window.matchMedia(`(prefers-color-scheme: dark)`).matches?`dark`:`light`}();n(e),document.querySelector(`.Theme_btn`).addEventListener(`click`,()=>{e=e===`dark`?`light`:`dark`,localStorage.setItem(t,e),n(e)})}(),document.querySelectorAll(`form`).forEach(function(e){let t=[...e.querySelectorAll(`input, textarea`)];e.noValidate=!0,e.addEventListener(`submit`,n=>{n.preventDefault(),s(e,``);let r=t.filter(e=>!o(e));r.length>0?r[0].focus():(e.reset(),s(e,`Thank you! The form is filled in correctly.`))}),e.addEventListener(`input`,e=>{e.target.getAttribute(`aria-invalid`)===`true`&&o(e.target)})});
