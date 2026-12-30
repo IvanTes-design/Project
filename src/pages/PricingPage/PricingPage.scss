@@ -7,7 +7,6 @@
   margin-block: 100px 150px;
 }
 
-
 .Pricing_tabs {
   @include flex($align: center, $align-self: center);
   @include border($radius: 8px);
@@ -29,10 +28,9 @@
   .Pricing_tab_active,
   .Pricing_tab_active:hover {
     background: $orange-50;
-    color: $absolute-white;
+    color: $white-text;
   }
 }
-
 
 .Pricing_cards {
   @include grid_card(2, 30px);
@@ -100,7 +98,7 @@
     font-size: 14px;
   }
   .Pricing_btn {
-    @include button_header($absolute-white, 18px, 600, 150%);
+    @include button_header($white-text, 18px, 600, 150%);
     padding: 20px 24px;
     border: none;
     border-radius: 0 0 8px 8px;
@@ -112,7 +110,6 @@
     }
   }
 }
-
 
 @media (max-width: 1440px) {
   .Pricing {
@@ -168,7 +165,6 @@
   }
 }
 
-
 @media (max-width: $desktop-m) {
   .Pricing_cards {
     gap: 20px;
@@ -183,7 +179,6 @@
     }
   }
 }
-
 
 @media (max-width: $laptop) {
   .Pricing {

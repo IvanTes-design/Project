@@ -19,6 +19,7 @@ export function Header() {
             <a class="Buttons_conteiner_button" href="./contact.html">Contact</a>
           </div>
           <div class="Buttons_conteiner_2">
+            <button class="Theme_btn" type="button" aria-label="Dark theme" aria-pressed="false">☾</button>
             <button class="Buttons_conteiner_text" popovertarget="signup">Sign Up</button>
             <button class="Buttons_conteiner_login" popovertarget="login">
               <span class="Button_login">Login</span>

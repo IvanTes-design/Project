@@ -432,3 +432,30 @@
   }
 }
 
+@media (max-width: $phone) {
+  .Header .Navbar {
+    gap: 10px;
+  }
+  .Buttons_conteiner_2 {
+    gap: 10px;
+  }
+  .Testimonials .Testimonials_item .Item_card .Item_card_container {
+    padding: 24px 20px;
+  }
+  .Testimonials .Testimonials_item .Item_card .Item_card_container_2 {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+    padding: 20px;
+  }
+  .Price .Price_container_2 .Price_card_1 {
+    padding: 30px 12px 12px;
+  }
+  .Price .Price_container_2 .Price_card_2_cont .Price_card_sub {
+    padding: 20px 12px;
+  }
+  .Price .Price_container_2 .Price_card_2_cont .Price_card_sub .Price_item .Price_future .Check {
+    font-size: 16px;
+  }
+}
+

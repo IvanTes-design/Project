@@ -62,11 +62,10 @@
   margin-inline: auto;
 }
 
-
 @mixin btn_hover {
   background: $absolute-white;
   border: 1px solid $orange-50;
-  color: $grey-15;;
+  color: $grey-15;
   font-weight: 600;
   cursor: pointer;
   transition:
@@ -81,9 +80,9 @@
     transform: scale(1.05);
     border-color: rgba(255, 149, 0, 0.8);
     background: rgba(255, 149, 0, 0.8);
-    color: $absolute-white;
+    color: $white-text;
     a {
-      color: $absolute-white;
+      color: $white-text;
     }
     img {
       filter: brightness(0) invert(1);

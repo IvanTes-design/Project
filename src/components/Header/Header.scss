@@ -6,7 +6,7 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(247, 247, 248, 0.8);
+  background: var(--header-bg);
   backdrop-filter: blur(10px);
   max-width: 1860px;
   width: 100%;
@@ -17,7 +17,7 @@
     padding: 14px 0;
     @include border($radius: 8px, $bg_color: $orange-50);
     .Top_banner_text {
-      @include button_header($absolute-white, 18px, 400, 150%);
+      @include button_header($white-text, 18px, 400, 150%);
     }
     .Top_banner_icon {
       width: 24px;
@@ -53,5 +53,20 @@
         flex-shrink: 0;
       }
     }
+  }
+}
+
+.Theme_btn {
+  @include flex($justify: center, $align: center, $align-self: center);
+  @include border($b_color: $white-90);
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  font-size: 20px;
+  color: $grey-15;
+  cursor: pointer;
+  transition: border-color 0.3s;
+  &:hover {
+    border-color: $orange-50;
   }
 }

@@ -1,24 +1,23 @@
-$absolute-white: #fff;
+$white-text: #fff;
 
-$white-90: #e4e4e7;
-$white-95: #F1F1F3;
-$white-97: #F7F7F8;
-$white-99: #fcfcfd;
+$absolute-white: var(--absolute-white);
+$white-90: var(--white-90);
+$white-95: var(--white-95);
+$white-97: var(--white-97);
+$white-99: var(--white-99);
 
+$grey-10: var(--grey-10);
+$grey-15: var(--grey-15);
+$grey-20: var(--grey-20);
+$grey-30: var(--grey-30);
+$grey-35: var(--grey-35);
+$grey-40: var(--grey-40);
 
-$grey-10: #1a1a1a;
-$grey-15: #262626;
-$grey-20: #333;
-$grey-30: #4c4c4d;
-$grey-35: #59595a;
-$grey-40: #656567;
-
-$orange-30: #FF4A00;
-$orange-50: #FF9500;
-$orange-90: #ffeacc;
-$orange-95: #fff4e5;
-$orange-97: #fff9f0;
-
+$orange-30: var(--orange-30);
+$orange-50: var(--orange-50);
+$orange-90: var(--orange-90);
+$orange-95: var(--orange-95);
+$orange-97: var(--orange-97);
 
 $font-famyly: "Be Vietnam Pro";
 

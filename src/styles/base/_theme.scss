@@ -1,0 +1,82 @@
+:root {
+  color-scheme: light;
+
+  --absolute-white: #fff;
+  --white-90: #e4e4e7;
+  --white-95: #f1f1f3;
+  --white-97: #f7f7f8;
+  --white-99: #fcfcfd;
+
+  --grey-10: #1a1a1a;
+  --grey-15: #262626;
+  --grey-20: #333;
+  --grey-30: #4c4c4d;
+  --grey-35: #59595a;
+  --grey-40: #656567;
+
+  --orange-30: #ff4a00;
+  --orange-50: #ff9500;
+  --orange-90: #ffeacc;
+  --orange-95: #fff4e5;
+  --orange-97: #fff9f0;
+
+  --body-bg: #fff;
+  --header-bg: rgba(247, 247, 248, 0.8);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --absolute-white: #1f1f23;
+  --white-90: #3d3d43;
+  --white-95: #34343a;
+  --white-97: #141416;
+  --white-99: #19191c;
+
+  --grey-10: #fff;
+  --grey-15: #f2f2f3;
+  --grey-20: #e4e4e7;
+  --grey-30: #cacace;
+  --grey-35: #b4b4b9;
+  --grey-40: #a0a0a6;
+
+  --orange-90: #5e4014;
+  --orange-95: #3b2b13;
+  --orange-97: #2b2114;
+
+  --body-bg: #141416;
+  --header-bg: rgba(20, 20, 22, 0.8);
+}
+
+body {
+  background: var(--body-bg);
+}
+
+:root[data-theme='dark'] {
+  .Abstract_line,
+  .Hero_section .Icon,
+  .Container_card a img,
+  .FAQ_item_card_sub_btn img,
+  .FAQ_card_btn img,
+  .Open_lesson_time img,
+  .Contact_icon img,
+  .Footer_contact_icon {
+    filter: invert(1);
+  }
+
+  .Footer .Footer_container .Footer_sub_container_info .Footer_container_home .Footer_container_home_btn_image img {
+    border-color: #cbcbc5;
+    background: #ebebe9;
+    filter: invert(1);
+  }
+
+  .Line img,
+  .Courses_curr_line,
+  .Footer_line img {
+    opacity: 0.15;
+  }
+
+  .About_cta_image {
+    opacity: 0.05;
+  }
+}

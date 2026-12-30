@@ -42,7 +42,7 @@
     resize: vertical;
   }
   .Contact_btn {
-    @include button_header($absolute-white, 18px, 500, 150%);
+    @include button_header($white-text, 18px, 500, 150%);
     @include btn_hover;
     grid-column: 1 / -1;
     justify-self: center;
@@ -51,7 +51,7 @@
     border: none;
     border-radius: 10px;
     background: $orange-50;
-    color: $absolute-white;
+    color: $white-text;
   }
 }
 
@@ -135,7 +135,6 @@
   }
 }
 
-
 @media (max-width: $desktop-m) {
   .Contact {
     grid-template-columns: 1fr;
@@ -151,7 +150,6 @@
     border-top: 1px solid $white-95;
   }
 }
-
 
 @media (max-width: $laptop) {
   .Contact {

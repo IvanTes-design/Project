@@ -181,7 +181,7 @@ video {
       .Line {
         align-self: stretch;
         height: 1px;
-        background: #f1f1f3;
+        background: $white-95;
       }
       .Item_card_container_2 {
         @include flex($align: center);
@@ -337,7 +337,7 @@ video {
       .FAQ_item_card_cont {
         @include flex($align: center, $gap: 30px);
         padding-bottom: 24px;
-        border-bottom: 1px solid var(--White-95, #f1f1f3);
+        border-bottom: 1px solid $white-95;
         .FAQ_item_card_cont_head {
           @include button_header(
             $color: $grey-15,
@@ -441,7 +441,7 @@ video {
       padding: 50px;
       background: $absolute-white;
       border-radius: 12px;
-       .Card_image {
+      .Card_image {
         position: relative;
         border-radius: 10px;
         overflow: hidden;

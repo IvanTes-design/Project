@@ -20,7 +20,7 @@
       transform: scale(1.1);
       border-color: rgba(255, 149, 0, 0.8);
       background: rgba(255, 149, 0, 0.8);
-      color: $absolute-white;
+      color: $white-text;
     }
   }
 }
@@ -54,7 +54,7 @@
       box-shadow: 0 6px 20px rgba(255, 149, 0, 0.5);
     }
     .Button_login {
-      @include button_header($absolute-white, 18px, 600, 150%);
+      @include button_header($white-text, 18px, 600, 150%);
     }
   }
 }
@@ -163,12 +163,11 @@
 }
 
 .Courses_btn {
-  @include flex($justify:center, $align: center, $gap: 8px);
+  @include flex($justify: center, $align: center, $gap: 8px);
   @include border($b_color: $white-95, $bg_color: $white-99);
-    padding: 18px 24px;
+  padding: 18px 24px;
   .Courses_btn_text {
     @include button_header($color: $grey-15, $font-size: 18px, $font-weight: 500, $line: 150%);
     text-align: center;
-
   }
 }

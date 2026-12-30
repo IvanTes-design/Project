@@ -9,6 +9,7 @@ import {
   HomePage,
   PricingPage,
 } from '@/pages/index.js';
+import { initTheme } from '@/theme/index.js';
 import '@/styles/components/_media.scss';
 
 const pages = {
@@ -31,3 +32,4 @@ appElement.innerHTML = `
 
 const page = pages[appElement.dataset.page];
 renderPage(page());
+initTheme();
