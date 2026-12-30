@@ -1,0 +1,6 @@
+{
+  "debug.javascript.codelens.npmScripts": "never",
+  "[json]": {
+    "editor.codeLens": false
+  }
+}
