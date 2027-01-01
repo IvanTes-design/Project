@@ -58,7 +58,7 @@
           </div>
         </div>
       </section>
-  `}var t=`skillbridge-theme`;function n(e){let t=document.querySelector(`.Theme_btn`),n=e===`dark`;document.documentElement.dataset.theme=e,t.textContent=n?`☀`:`☾`,t.setAttribute(`aria-pressed`,n)}var r=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,i=/^\+?[\d\s()-]{9,}$/,a={name:e=>e.length<2?`Enter at least 2 characters`:``,firstName:e=>e.length<2?`Enter at least 2 characters`:``,lastName:e=>e.length<2?`Enter at least 2 characters`:``,email:e=>r.test(e)?``:`Enter a valid email, like you@example.com`,phone:e=>e===``||i.test(e)?``:`Enter a valid phone number`,subject:e=>e.length<3?`Enter at least 3 characters`:``,message:e=>e.length<10?`Enter at least 10 characters`:``,password:e=>e.length<8?`Password must be at least 8 characters`:``};function o(e){let t=e.name===`password`?e.value:e.value.trim(),n=a[e.name](t);return function(e,t){let n=e.parentElement.querySelector(`.Form_error`);n||(n=document.createElement(`span`),n.className=`Form_error`,e.after(n)),n.textContent=t,e.setAttribute(`aria-invalid`,t!==``)}(e,n),n===``}function s(e,t){let n=e.querySelector(`.Form_success`);n||(n=document.createElement(`p`),n.className=`Form_success`,n.setAttribute(`role`,`status`),e.append(n)),n.textContent=t}var c={home:function(){return`
+  `}async function t(e){if(e===`USD`)return 1;let t=await fetch(`https://api.frankfurter.dev/v2/rate/USD/${e}`);if(!t.ok)throw Error(`Request failed: ${t.status}`);return(await t.json()).rate}var n=`skillbridge-currency`,r={month:[0,79],year:[0,790]},i=`month`,a=`USD`,o=1;function s(){document.querySelectorAll(`.Pricing_number`).forEach((e,t)=>{e.textContent=function(e){return new Intl.NumberFormat(`en-US`,{style:`currency`,currency:a,currencyDisplay:`narrowSymbol`,maximumFractionDigits:0}).format(e*o)}(r[i][t])}),document.querySelectorAll(`.Pricing_period`).forEach(e=>{e.textContent=`/${i}`})}async function c(e,r){let i=e.value;e.disabled=!0,r.textContent=`Loading exchange rate...`;try{o=await t(i),a=i,localStorage.setItem(n,a),r.textContent=a===`USD`?``:`1 USD = ${o.toFixed(2)} ${a}`}catch(t){console.error(t),e.value=a,r.textContent=`Could not load the exchange rate. Please try again later.`}finally{e.disabled=!1,s()}}var l=`skillbridge-theme`;function u(e){let t=document.querySelector(`.Theme_btn`),n=e===`dark`;document.documentElement.dataset.theme=e,t.textContent=n?`☀`:`☾`,t.setAttribute(`aria-pressed`,n)}var d=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,f=/^\+?[\d\s()-]{9,}$/,p={name:e=>e.length<2?`Enter at least 2 characters`:``,firstName:e=>e.length<2?`Enter at least 2 characters`:``,lastName:e=>e.length<2?`Enter at least 2 characters`:``,email:e=>d.test(e)?``:`Enter a valid email, like you@example.com`,phone:e=>e===``||f.test(e)?``:`Enter a valid phone number`,subject:e=>e.length<3?`Enter at least 3 characters`:``,message:e=>e.length<10?`Enter at least 10 characters`:``,password:e=>e.length<8?`Password must be at least 8 characters`:``};function m(e){let t=e.name===`password`?e.value:e.value.trim(),n=p[e.name](t);return function(e,t){let n=e.parentElement.querySelector(`.Form_error`);n||(n=document.createElement(`span`),n.className=`Form_error`,e.after(n)),n.textContent=t,e.setAttribute(`aria-invalid`,t!==``)}(e,n),n===``}function h(e,t){let n=e.querySelector(`.Form_success`);n||(n=document.createElement(`p`),n.className=`Form_success`,n.setAttribute(`role`,`status`),e.append(n)),n.textContent=t}var g={home:function(){return`
     <section class="Hero_section" id="home">
         <div class="Container">
           <div class="Sub_container">
@@ -1256,9 +1256,20 @@
     </div>
 
     <section class="Pricing">
-      <div class="Pricing_tabs">
-        <button class="Pricing_tab Pricing_tab_active" type="button">Monthly</button>
-        <button class="Pricing_tab" type="button">Yearly</button>
+            <div class="Pricing_tabs">
+        <button class="Pricing_tab Pricing_tab_active" type="button" data-period="month">Monthly</button>
+        <button class="Pricing_tab" type="button" data-period="year">Yearly</button>
+      </div>
+
+      <div class="Pricing_currency">
+        <label class="Pricing_currency_label" for="currency">Currency</label>
+        <select class="Pricing_select" id="currency">
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+          <option value="CZK">CZK</option>
+          <option value="UAH">UAH</option>
+        </select>
+        <p class="Pricing_status" role="status"></p>
       </div>
 
       <div class="Pricing_cards">
@@ -1418,7 +1429,7 @@
         </div>
       </div>
     </section>
-  `}},l=document.querySelector(`#app`);l.innerHTML=`
+  `}},_=document.querySelector(`#app`);_.innerHTML=`
   
     <header class="Header">
         <!-- <div class="Top_banner">
@@ -1647,4 +1658,4 @@
         </form>
       </div>
     
-`,function(e){let t=document.querySelector(`#route-outlet`);if(!t)throw Error(`Елемент #route-outlet не знайдено`);t.innerHTML=e}((0,c[l.dataset.page])()),function(){let e=function(){let e=localStorage.getItem(t);return e===`light`||e===`dark`?e:window.matchMedia(`(prefers-color-scheme: dark)`).matches?`dark`:`light`}();n(e),document.querySelector(`.Theme_btn`).addEventListener(`click`,()=>{e=e===`dark`?`light`:`dark`,localStorage.setItem(t,e),n(e)})}(),document.querySelectorAll(`form`).forEach(function(e){let t=[...e.querySelectorAll(`input, textarea`)];e.noValidate=!0,e.addEventListener(`submit`,n=>{n.preventDefault(),s(e,``);let r=t.filter(e=>!o(e));r.length>0?r[0].focus():(e.reset(),s(e,`Thank you! The form is filled in correctly.`))}),e.addEventListener(`input`,e=>{e.target.getAttribute(`aria-invalid`)===`true`&&o(e.target)})});
+`,function(e){let t=document.querySelector(`#route-outlet`);if(!t)throw Error(`Елемент #route-outlet не знайдено`);t.innerHTML=e}((0,g[_.dataset.page])()),function(){let e=function(){let e=localStorage.getItem(l);return e===`light`||e===`dark`?e:window.matchMedia(`(prefers-color-scheme: dark)`).matches?`dark`:`light`}();u(e),document.querySelector(`.Theme_btn`).addEventListener(`click`,()=>{e=e===`dark`?`light`:`dark`,localStorage.setItem(l,e),u(e)})}(),document.querySelectorAll(`form`).forEach(function(e){let t=[...e.querySelectorAll(`input, textarea`)];e.noValidate=!0,e.addEventListener(`submit`,n=>{n.preventDefault(),h(e,``);let r=t.filter(e=>!m(e));r.length>0?r[0].focus():(e.reset(),h(e,`Thank you! The form is filled in correctly.`))}),e.addEventListener(`input`,e=>{e.target.getAttribute(`aria-invalid`)===`true`&&m(e.target)})}),function(){let e=document.querySelector(`#currency`);if(!e)return;let t=document.querySelector(`.Pricing_status`);document.querySelectorAll(`.Pricing_tab`).forEach(e=>{e.addEventListener(`click`,()=>function(e){i=e.dataset.period,document.querySelectorAll(`.Pricing_tab`).forEach(t=>{t.classList.toggle(`Pricing_tab_active`,t===e)}),s()}(e))}),e.addEventListener(`change`,()=>c(e,t));let r=localStorage.getItem(n);r&&r!==`USD`&&(e.value=r,c(e,t))}();
