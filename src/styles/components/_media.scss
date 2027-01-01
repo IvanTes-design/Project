@@ -311,6 +311,15 @@
   }
 }
 
+@media (max-width: 1200px) {
+  .Header .Navbar {
+    gap: 16px;
+  }
+  .Buttons_conteiner {
+    gap: 8px;
+  }
+}
+
 @media (max-width: $desktop-m) {
   .Course_page_container {
     gap: 40px;
@@ -456,6 +465,24 @@
   }
   .Price .Price_container_2 .Price_card_2_cont .Price_card_sub .Price_item .Price_future .Check {
     font-size: 16px;
+  }
+}
+
+@media (min-width: $desktop-l) {
+  .Header .Navbar {
+    gap: 40px;
+  }
+  .Buttons_conteiner {
+    gap: 32px;
+  }
+}
+
+@media (max-width: $phone-s) {
+  .Pricing_cards {
+    padding: 12px;
+  }
+  .Contact_form {
+    gap: 16px;
   }
 }
 

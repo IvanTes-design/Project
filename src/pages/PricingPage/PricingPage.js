@@ -15,9 +15,20 @@ export function PricingPage() {
     </div>
 
     <section class="Pricing">
-      <div class="Pricing_tabs">
-        <button class="Pricing_tab Pricing_tab_active" type="button">Monthly</button>
-        <button class="Pricing_tab" type="button">Yearly</button>
+            <div class="Pricing_tabs">
+        <button class="Pricing_tab Pricing_tab_active" type="button" data-period="month">Monthly</button>
+        <button class="Pricing_tab" type="button" data-period="year">Yearly</button>
+      </div>
+
+      <div class="Pricing_currency">
+        <label class="Pricing_currency_label" for="currency">Currency</label>
+        <select class="Pricing_select" id="currency">
+          <option value="USD">USD</option>
+          <option value="EUR">EUR</option>
+          <option value="CZK">CZK</option>
+          <option value="UAH">UAH</option>
+        </select>
+        <p class="Pricing_status" role="status"></p>
       </div>
 
       <div class="Pricing_cards">

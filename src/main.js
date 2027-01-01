@@ -8,6 +8,7 @@ import {
   CoursesPage,
   HomePage,
   PricingPage,
+  initPricing,
 } from '@/pages/index.js';
 import { initTheme } from '@/theme/index.js';
 import { initValidation } from '@/validation/index.js';
@@ -35,3 +36,4 @@ const page = pages[appElement.dataset.page];
 renderPage(page());
 initTheme();
 initValidation();
+initPricing();

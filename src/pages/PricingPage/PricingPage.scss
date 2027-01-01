@@ -32,6 +32,29 @@
   }
 }
 
+.Pricing_currency {
+  @include flex($justify: center, $align: center, $align-self: center, $gap: 12px);
+  flex-wrap: wrap;
+  .Pricing_currency_label {
+    @include button_header($grey-15, 18px, 500, 150%);
+  }
+  .Pricing_select {
+    @include border($radius: 6px, $b_color: $white-95);
+    @include button_header($grey-15, 16px, 500, 150%);
+    padding: 10px 16px;
+    cursor: pointer;
+    &:hover {
+      border-color: $orange-50;
+    }
+  }
+  .Pricing_status {
+    @include button_header($grey-30, 16px, 400, 150%);
+    flex-basis: 100%;
+    min-height: 24px;
+    text-align: center;
+  }
+}
+
 .Pricing_cards {
   @include grid_card(2, 30px);
   @include border($radius: 12px);
@@ -52,6 +75,7 @@
   }
   .Pricing_price {
     @include flex($justify: center, $align: flex-end);
+    flex-wrap: wrap;
     margin-block: 50px;
     .Pricing_number {
       @include button_header($grey-15, 80px, 600, 73%);
@@ -217,5 +241,11 @@
         align-self: flex-start;
       }
     }
+  }
+}
+
+@media (max-width: $phone) {
+  .Pricing_card .Pricing_price .Pricing_number {
+    font-size: 40px;
   }
 }
