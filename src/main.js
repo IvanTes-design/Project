@@ -11,6 +11,7 @@ import {
   initPricing,
 } from '@/pages/index.js';
 import { initTheme } from '@/theme/index.js';
+import { initLanguage } from '@/i18n/index.js';
 import { initValidation } from '@/validation/index.js';
 import '@/styles/components/_media.scss';
 
@@ -34,6 +35,7 @@ appElement.innerHTML = `
 
 const page = pages[appElement.dataset.page];
 renderPage(page());
+initLanguage();
 initTheme();
 initValidation();
 initPricing();

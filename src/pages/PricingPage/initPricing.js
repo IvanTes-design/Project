@@ -1,4 +1,5 @@
 import { getRate } from '@/api/index.js';
+import { translatePage } from '@/i18n/index.js';
 
 const STORAGE_KEY = 'skillbridge-currency';
 
@@ -28,6 +29,8 @@ function showPrices() {
   document.querySelectorAll('.Pricing_period').forEach((element) => {
     element.textContent = `/${period}`;
   });
+
+  translatePage(document.querySelector('.Pricing'));
 }
 
 function changePeriod(activeTab) {
@@ -45,6 +48,7 @@ async function changeCurrency(select, status) {
 
   select.disabled = true;
   status.textContent = 'Loading exchange rate...';
+    translatePage(status);
 
   try {
     rate = await getRate(newCurrency);

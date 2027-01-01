@@ -70,3 +70,31 @@
     border-color: $orange-50;
   }
 }
+.Language_select {
+  @include border($b_color: $white-90);
+  @include button_header($grey-15, 16px, 500, 150%);
+  flex-shrink: 0;
+  height: 44px;
+  padding: 0 8px;
+  cursor: pointer;
+  transition: border-color 0.3s;
+  &:hover {
+    border-color: $orange-50;
+  }
+}
+
+@media (max-width: $phone) {
+  .Header .Buttons_conteiner_2 {
+    gap: 6px;
+    .Buttons_conteiner_login {
+      padding: 8px 10px;
+      .Button_login {
+        font-size: 14px;
+      }
+    }
+    .Language_select {
+      padding: 0 4px;
+      font-size: 14px;
+    }
+  }
+}

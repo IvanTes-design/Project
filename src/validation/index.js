@@ -1,3 +1,5 @@
+import { translatePage } from '@/i18n/index.js';
+
 import './validation.scss';
 
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -24,6 +26,7 @@ function showError(field, text) {
   }
 
   error.textContent = text;
+    translatePage(error);
   field.setAttribute('aria-invalid', text !== '');
 }
 
@@ -46,6 +49,7 @@ function showSuccess(form, text) {
   }
 
   success.textContent = text;
+    translatePage(success);
 }
 
 function initForm(form) {
